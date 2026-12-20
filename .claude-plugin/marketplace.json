@@ -1,9 +1,25 @@
 {
   "name": "human-craft",
-  "displayName": "Human Craft",
-  "description": "Remove AI tells from writing, UI design, and images so the output reads as deliberate human craft. Three skills (humanize-writing, humanize-design, humanize-image), one loop: detect → repair → verify → grade. Multilingual writing support: EN, 中文, Español, العربية, Português, 한국어.",
-  "category": "writing",
-  "tags": ["writing", "design", "ai-tells", "de-slop", "humanize", "multilingual"],
-  "repository": "https://github.com/sovit79/human-craft",
-  "license": "MIT"
+  "description": "Human Craft — detect and remove AI tells from writing, UI design, and images. Three skills, one loop: detect → repair → verify → grade. Multilingual: EN, 中文, 日本語, Español, العربية, Português, 한국어.",
+  "owner": {
+    "name": "sovit79",
+    "url": "https://github.com/sovit79"
+  },
+  "plugins": [
+    {
+      "name": "human-craft",
+      "source": "./",
+      "description": "Remove AI tells from prose, UI code, and generated images.",
+      "category": "writing",
+      "tags": [
+        "writing",
+        "design",
+        "image",
+        "ai-tells",
+        "de-slop",
+        "humanize",
+        "multilingual"
+      ]
+    }
+  ]
 }

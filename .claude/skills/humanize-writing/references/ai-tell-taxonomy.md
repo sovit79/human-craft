@@ -32,6 +32,7 @@ empty intensifier-adjectives entirely if the noun stands on its own.
 |---|---|
 | S1 | "In today's fast-paced world", "In the ever-evolving landscape of …", "When it comes to …", "Look no further", "Rest assured" |
 | S2 | "It's important to note that", "It's worth noting that", "Needless to say", "At the end of the day", "That being said", "Let's dive in", "Let's delve into", "Buckle up" |
+| S2 | "Here's the thing:", "The truth is:", "The bottom line is:" — a manufactured pivot before a claim that needs no drumroll |
 
 **Fix:** cut the runway and start at the actual first idea. A sentence that survives deletion of its
 opener was carrying dead weight.
@@ -135,6 +136,7 @@ include x, y, and z" reads human; a bulleted trio of full sentences reads genera
 | **S1** | Emoji as section bullets / headers (✨ 🚀 💡 🔑 ✅) in non-social prose |
 | S2 | Em-dash (—) overuse — multiple per paragraph as the default connector |
 | S2 | Bold scattered on random keywords for "emphasis"; arrows (→) inside prose |
+| S3 | Curly "smart quotes" mixed with straight quotes in the same document — weak signal, only matters alongside other tells |
 
 **Fix:** strip decorative emoji. Replace most em-dashes with a comma, a period, or parentheses;
 keep one if it earns its place. Bold only true UI labels or defined terms, not vibes.
@@ -165,7 +167,30 @@ Use contractions where you'd speak them. Let a genuine opinion show.
 
 ---
 
+## W-M · Copula avoidance & significance inflation
+
+Two habits that make plain claims sound like press releases. Models dodge the verb *is* and
+inflate every fact into a milestone. Wikipedia's *Signs of AI writing* documents both as
+high-frequency markers.
+
+| Severity | Pattern |
+|---|---|
+| S2 | **Copula avoidance:** "serves as", "stands as", "acts as", "functions as", "represents" where "is" would do — "The garage serves as a workshop" → "The garage is a workshop" |
+| S2 | **Significance inflation:** "plays a pivotal role in", "underscores the importance of", "reflects a broader", "marks a significant milestone", "highlights the vital role of" |
+
+- **S2** — one or two occurrences of either pattern.
+- **S1** — a paragraph built entirely on inflated significance with no verifiable fact attached.
+
+**Fix:** use "is / has / does" and name the concrete effect. "The update plays a pivotal role in
+improving retention" → "The update cut churn from 9% to 6%." If no number exists, say what the
+thing does and stop.
+
+---
+
 ## Detector output format
+
+`scripts/scan-tells.mjs` emits this shape for the mechanical lexicon/regex hits; the LLM detector
+adds the context-dependent findings (rhythm, balance, absence tells).
 
 ```json
 {
@@ -194,8 +219,13 @@ Use contractions where you'd speak them. Let a genuine opinion show.
 
 New patterns go to the bottom of this file as **candidates** with ≥2 real-world examples each.
 Promotion to a numbered ID requires the examples plus a proposed severity and fix direction.
-See [`CONTRIBUTING.md`](../../../../CONTRIBUTING.md).
+See [`CONTRIBUTING.md`](https://github.com/sovit79/human-craft/blob/master/CONTRIBUTING.md).
 
 ### Candidates (unpromoted)
-- *"Here's the thing:" / "The truth is:" as a manufactured pivot* — needs examples.
-- *Curly "smart quotes" as a weak co-occurrence signal* — needs examples.
+- *"Let's be honest:" / "Let's face it:" as a manufactured pivot* — examples: "Let's be honest:
+  most teams never read the docs", "Let's face it — nobody enjoys writing release notes". Needs a
+  second pass to separate it from genuine conversational use.
+- *"Key takeaways" / "The bottom line" as a heading on every section* — examples: "Key takeaways"
+  closing three sections in a row. Needs examples from more genres.
+- *"In a world where …" opener* — examples: "In a world where attention is scarce…", "In a world
+  where every team ships daily…". Needs a severity proposal.

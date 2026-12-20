@@ -57,6 +57,15 @@ Always apply the **smallest** edit that kills the tell. Read alongside `ko/ai-te
 - "이것이 바로 X가 중요한 이유입니다" → delete; the argument already made the case.
 - If a summary is genuinely needed (long document), write a crisp one-sentence takeaway without announcing it's a summary.
 
+## KO-G 번역체 구문 (translationese syntax)
+
+- "~에 대해" / "~에 대해서는" → 목적격 조사로: "이 기능에 대해 설명합니다" → "이 기능을 설명합니다"
+- "~에 있어서" → "~에서는" or delete: "개발에 있어서 중요한 것은" → "개발에서 중요한 건"
+- "~를 통해" → "-로/-으로": "테스트를 통해 확인했습니다" → "테스트로 확인했습니다"
+- "~에 의해" → 주어를 살리거나 능동으로: "팀에 의해 작성되었습니다" → "팀이 작성했습니다"
+- "~하는 것이 가능합니다" → "~할 수 있습니다" 한 번, 나머지는 "~합니다" / "~됩니다"
+- "~와 관련하여" / "~의 경우에는" → delete; 문장을 바로 시작
+
 ---
 
 ## Change-rate discipline

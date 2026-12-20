@@ -1,7 +1,7 @@
 # Writing AI-tell taxonomy — Korean (한국어)
 
 Language-specific extension for `humanize-writing`. Load **after** the universal taxonomy
-(`taxonomy.md`). Universal tells (W-D through W-L) apply to Korean prose too.
+(`writing-taxonomy.md`). Universal tells (W-D through W-L) apply to Korean prose too.
 
 > Credits: patterns sourced and cross-checked against epoko77-ai/im-not-ai (Korean-specialized
 > writing humanizer), public "AI 글쓰기 특징" analysis (2025–2026), and real ChatGPT/Claude
@@ -79,6 +79,19 @@ character compounds that would feel stiff in natural spoken Korean writing.
 | **S1** | A wrap-up moral sentence closing every section: "이것이 바로 X가 중요한 이유입니다" (This is exactly why X is important) |
 
 **Fix:** end on the last real point. Delete the label sentence.
+
+---
+
+## KO-G · Translationese syntax (번역체 구문)
+
+| Severity | Pattern |
+|---|---|
+| S2 | "~에 대해(서)" / "~에 있어서" / "~를 통해" / "~에 의해" as default connectors where a particle or plain verb would do |
+| S2 | "~하는 것이 가능합니다" / "~할 수 있습니다" repeated as the way to say "can" |
+| S3 | "~라는 점에서" / "~와 관련하여" / "~의 경우에는" as bureaucratic padding |
+
+**Fix:** "X에 대해 이야기합니다" → "X를 이야기합니다"; "~를 통해" → 조사 "-로/-으로" or cut;
+"~하는 것이 가능합니다" → "~할 수 있습니다" once, otherwise just "~합니다".
 
 ---
 

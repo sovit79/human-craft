@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Human Craft or its taxonomies in research or teaching, please cite it as below."
+title: "Human Craft: detect and remove AI tells from writing, UI design, and images"
+type: software
+authors:
+  - family-names: "sovit79"
+    alias: "sovit79"
+version: "0.2.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/sovit79/human-craft"
+url: "https://github.com/sovit79/human-craft"
+abstract: >-
+  A kit of Claude Code skills plus deterministic tools that detect and remove "AI tells" from
+  prose, web/UI design, and generated images while preserving meaning, facts, quotes, and
+  functional behavior. Includes multilingual taxonomies (EN, 中文, 日本語, ES, AR, PT, 한국어),
+  rewriting playbooks, a Do-NOT token verifier, slop scanners, and a brand-profile schema.
+keywords:
+  - ai-writing
+  - ai-slop
+  - humanization
+  - llm
+  - taxonomy
+  - claude-code

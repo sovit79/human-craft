@@ -25,6 +25,12 @@ landing page", "make this not look vibe-coded", "remove the purple-gradient look
    aesthetic, not toward a different generic.
 4. **No over-editing** — don't rebuild what works; surgical token/element swaps.
 
+## Brand profile (optional, read first)
+If `brand-profile.yml` or `brand-profile.json` exists in the project root, read `design.tokens`
+(fonts, colors, radius, spacing), `design.identity_rules` (must_keep / avoid) and
+`design.a11y_min` first — those tokens are what "toward the brand" means here. `guardrails` still
+apply.
+
 ## Inputs
 HTML/CSS/React source (best), a screenshot, or a URL. If only a screenshot/URL, describe findings
 and produce concrete CSS/markup changes the user can apply.
@@ -32,6 +38,10 @@ and produce concrete CSS/markup changes the user can apply.
 ## Loop
 1. **Detect.** Read `references/design-slop-taxonomy.md`. Emit findings (id · severity · selector ·
    evidence · fix_direction) and a `slop_score` + band (heavy ≥5 / mild 2–4 / clean 0–1).
+   Optional mechanical pre-scan (if Node is available):
+   `node scripts/slop-scan.mjs --input <file.html> --json` (in a plugin install use
+   `${CLAUDE_PLUGIN_ROOT}/scripts/slop-scan.mjs`). It catches the CSS-level tells (gradient,
+   font, glass, radius, emoji icons); layout and content judgements stay with you.
 2. **Repair.** Read `references/de-slop-playbook.md`. Fix S1s first (each alone outs the page),
    thin S2 clusters, leave lone S3s. Use CSS variables; keep the existing layout grid working.
 3. **Verify (parallel).**
@@ -54,3 +64,4 @@ is the only category where the skill repairs rather than removes.
 ## Reference files
 - `references/design-slop-taxonomy.md` — D-A … D-H with severities.
 - `references/de-slop-playbook.md` — fix recipes (palette, type, layout, components, motion, a11y).
+- `scripts/slop-scan.mjs` — CSS/HTML pattern scanner (mechanical layer).

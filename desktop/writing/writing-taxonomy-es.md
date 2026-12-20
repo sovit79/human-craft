@@ -1,7 +1,7 @@
 # Writing AI-tell taxonomy — Spanish (Español)
 
 Language-specific extension for `humanize-writing`. Load **after** the universal taxonomy
-(`taxonomy.md`). Universal tells (W-D through W-L) apply to Spanish prose too.
+(`writing-taxonomy.md`). Universal tells (W-D through W-L) apply to Spanish prose too.
 
 > Source: cross-checked against AI-generated Spanish content (2025–2026) from ChatGPT, Gemini, and
 > Claude outputs in Spanish; "marcadores del texto de IA en español" analysis.

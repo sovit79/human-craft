@@ -1,7 +1,7 @@
 {
   "name": "human-craft",
-  "version": "0.1.0",
-  "description": "Remove AI tells from writing, UI design, and images. Claude Code plugin.",
+  "version": "0.2.0",
+  "description": "Remove AI tells from writing, UI design, and images. Claude Code plugin with deterministic Do-NOT verification and slop scanners.",
   "license": "MIT",
   "author": "sovit79",
   "homepage": "https://github.com/sovit79/human-craft",
@@ -9,17 +9,50 @@
     "type": "git",
     "url": "git+https://github.com/sovit79/human-craft.git"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "human-craft": "scripts/cli.mjs"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-repo.mjs",
+    "test": "node --test",
+    "scan:writing": "node scripts/scan-tells.mjs",
+    "scan:design": "node scripts/slop-scan.mjs",
+    "verify:donot": "node scripts/verify-donot.mjs",
+    "sync:desktop": "node scripts/sync-desktop.mjs",
+    "humanize": "node scripts/cli.mjs"
+  },
   "files": [
     "skills/",
+    "commands/",
+    "scripts/",
+    "schemas/",
+    "brand-profile.example.yml",
+    "brand-profile.example.json",
+    "docs/",
+    "examples/",
     ".claude-plugin/",
     "CLAUDE.md",
     "AGENTS.md",
     "GEMINI.md",
     ".cursorrules",
     ".github/copilot-instructions.md",
-    "docs/ethics.md",
     "README.md",
+    "CHANGELOG.md",
+    "CITATION.cff",
     "LICENSE"
   ],
-  "keywords": ["claude-code", "ai-tells", "de-slop", "humanize", "writing", "design"]
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "ai-tells",
+    "de-slop",
+    "humanize",
+    "writing",
+    "design",
+    "image",
+    "multilingual"
+  ]
 }

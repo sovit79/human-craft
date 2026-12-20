@@ -1,7 +1,7 @@
 # Writing AI-tell taxonomy — Arabic (العربية)
 
 Language-specific extension for `humanize-writing`. Load **after** the universal taxonomy
-(`taxonomy.md`). Universal tells (W-D through W-L) apply to Arabic prose too.
+(`writing-taxonomy.md`). Universal tells (W-D through W-L) apply to Arabic prose too.
 
 > Source: cross-checked against AI-generated Arabic content (2025–2026); "علامات الكتابة
 > الاصطناعية بالعربية" analysis and Modern Standard Arabic (MSA) register research.

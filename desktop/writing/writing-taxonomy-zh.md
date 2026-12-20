@@ -1,7 +1,7 @@
 # Writing AI-tell taxonomy — Chinese Simplified (中文简体)
 
 Language-specific extension for `humanize-writing`. Load **after** the universal taxonomy
-(`taxonomy.md`). The universal tells (W-D through W-L) apply to Chinese prose
+(`writing-taxonomy.md`). The universal tells (W-D through W-L) apply to Chinese prose
 too — this file adds Chinese-specific vocabulary, opener, antithesis, connective, and conclusion tells.
 
 > Source: cross-checked against AI-generated Chinese content samples (2025–2026), public analysis

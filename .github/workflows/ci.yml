@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install optional dev deps (yaml, ajv-cli)
+        run: npm install --no-save --no-package-lock yaml && npm install --no-save --no-package-lock ajv-cli@5
+      - name: Unit tests (verify-donot, scan-tells, slop-scan)
+        run: npm test
+      - name: Repository consistency checks
+        run: npm run validate
+      - name: Validate brand-profile schema against the example
+        run: npx ajv-cli validate --spec=draft2020 -s schemas/brand-profile.schema.json -d brand-profile.example.json
+
+  plugin-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate marketplace manifest
+        run: claude plugin validate .
+      - name: Validate plugin manifest
+        run: claude plugin validate .claude-plugin/plugin.json

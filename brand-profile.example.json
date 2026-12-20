@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Example Brand",
+    "owner": "team-content",
+    "default_locale": "ko",
+    "description": "Baseline to keep Human Craft repairs on brand instead of drifting toward a generic voice."
+  },
+  "guardrails": {
+    "change_rate": {
+      "unit": "char",
+      "warn_ratio": 0.3,
+      "hard_ceiling_ratio": 0.5
+    },
+    "max_passes": 3,
+    "fix_severities": [
+      "S1",
+      "S2"
+    ],
+    "target_grade": "A",
+    "strict_donot_failure": true
+  },
+  "donot": {
+    "extractors": {
+      "numbers_and_units": true,
+      "dates_and_times": true,
+      "currencies_and_percents": true,
+      "direct_quotes": true,
+      "urls_emails_code": true,
+      "model_codes": true,
+      "capitalized_proper_nouns": true,
+      "acronyms": true
+    },
+    "allow_thousand_separator_change": false,
+    "fail_on_added_numbers": false,
+    "terms": [
+      {
+        "term": "Human Craft",
+        "case_sensitive": true,
+        "note": "project name"
+      },
+      {
+        "term": "ISO 13485",
+        "case_sensitive": true,
+        "note": "standard name"
+      },
+      {
+        "term": "식약처",
+        "case_sensitive": false,
+        "note": "regulator short name"
+      }
+    ],
+    "patterns": [
+      {
+        "id": "korean-law-article",
+        "pattern": "제\\d+조(?:제\\d+항)?",
+        "flags": "gu",
+        "description": "Korean statute/article references"
+      },
+      {
+        "id": "sku-code",
+        "pattern": "(?<![A-Za-z0-9_])[A-Z]{2,6}-\\d{3,6}(?![A-Za-z0-9_])",
+        "flags": "gu",
+        "description": "product / SKU codes"
+      }
+    ]
+  },
+  "writing": {
+    "voice": {
+      "tone_keywords": [
+        "concise",
+        "direct",
+        "specific numbers"
+      ],
+      "avoid_keywords": [
+        "inflated modifiers",
+        "filler interjections",
+        "vague recommendations"
+      ],
+      "formality_default": "polite_plain",
+      "sentence_rhythm": "short to medium; 2-4 sentences per paragraph"
+    },
+    "banned_patterns": {
+      "ko": {
+        "s1": [
+          "단순한 .* 아니라",
+          "혁신적인 전환점",
+          "눈부신 성장"
+        ],
+        "s2": [
+          "결론적으로",
+          "살펴보겠습니다"
+        ]
+      },
+      "en": {
+        "s1": [
+          "It's not just .*, it's",
+          "delve into",
+          "tapestry of"
+        ],
+        "s2": [
+          "^Moreover,",
+          "^Furthermore,"
+        ]
+      }
+    },
+    "preferred_terms": [
+      {
+        "replace": "고객님들",
+        "with": "고객",
+        "locale": "ko"
+      },
+      {
+        "replace": "utilize",
+        "with": "use",
+        "locale": "en"
+      }
+    ],
+    "few_shot_samples": [
+      {
+        "channel": "blog",
+        "locale": "ko",
+        "text": "도입 첫 달에 가장 먼저 바뀐 건 회의 시간이었습니다. 주간 보고를 한 장으로 줄이자 결정이 이틀 빨라졌습니다."
+      },
+      {
+        "channel": "technical_doc",
+        "locale": "en",
+        "text": "Run `verify-donot.mjs` after each repair pass. Exit code 1 means a protected token is missing or the change-rate ceiling was exceeded."
+      }
+    ],
+    "presets": {
+      "technical_doc": {
+        "formality": "plain",
+        "fix_severities": [
+          "S1"
+        ],
+        "change_rate": {
+          "warn_ratio": 0.15,
+          "hard_ceiling_ratio": 0.25
+        }
+      },
+      "linkedin": {
+        "formality": "polite_plain",
+        "fix_severities": [
+          "S1",
+          "S2"
+        ],
+        "max_sentence_chars": 90,
+        "emoji_policy": "none"
+      },
+      "cold_email": {
+        "formality": "polite_plain",
+        "fix_severities": [
+          "S1",
+          "S2"
+        ],
+        "max_sentence_chars": 70,
+        "emoji_policy": "none",
+        "change_rate": {
+          "warn_ratio": 0.3,
+          "hard_ceiling_ratio": 0.45
+        }
+      }
+    }
+  },
+  "design": {
+    "tokens": {
+      "fonts": {
+        "display": [
+          "Fraunces",
+          "serif"
+        ],
+        "body": [
+          "Public Sans",
+          "system-ui",
+          "sans-serif"
+        ],
+        "mono": [
+          "JetBrains Mono",
+          "monospace"
+        ]
+      },
+      "colors": {
+        "primary": "#0F3D5E",
+        "neutral_bg": "#F7F9FB",
+        "text": "#182026",
+        "accent": "#1E8E7E",
+        "forbidden_gradients": [
+          "purple-to-indigo",
+          "neon-pink-to-cyan"
+        ]
+      },
+      "radius": "6px",
+      "spacing_scale": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ]
+    },
+    "identity_rules": {
+      "style_archetype": "editorial-minimal",
+      "must_keep": [
+        "clear information hierarchy",
+        "real-data tables/cards"
+      ],
+      "avoid": [
+        "heavy glassmorphism",
+        "meaningless 2x2 bento grid",
+        "decorative emoji icons"
+      ]
+    },
+    "a11y_min": "WCAG-AA"
+  },
+  "image": {
+    "visual_direction": {
+      "style": "flat editorial illustration or clean documentary photo",
+      "lighting": "soft natural daylight",
+      "palette_hints": [
+        "#0F3D5E",
+        "#F7F9FB",
+        "#1E8E7E"
+      ]
+    },
+    "negative_constraints": [
+      "waxy skin",
+      "extra fingers",
+      "garbled text",
+      "oversaturated neon rim light"
+    ],
+    "protected_subjects": [
+      "product shape, proportions, logo placement",
+      "factual scene elements from the original"
+    ]
+  }
+}

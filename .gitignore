@@ -7,3 +7,6 @@ _workspace/
 # OS
 .DS_Store
 Thumbs.db
+
+# Node dependencies (optional dev tools)
+node_modules/

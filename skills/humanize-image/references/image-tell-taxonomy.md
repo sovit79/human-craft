@@ -103,7 +103,7 @@ photograph someone actually took.
 
 **Note (ethics):** this skill **reports** provenance metadata so you understand what a viewer/tool
 could find. It does **not** strip C2PA or falsify metadata — removing provenance to misrepresent
-origin is out of scope and against [`docs/ethics.md`](../../../../docs/ethics.md). Where origin
+origin is out of scope and against [`docs/ethics.md`](https://github.com/sovit79/human-craft/blob/master/docs/ethics.md). Where origin
 disclosure is required, keep the credentials and disclose.
 
 ---

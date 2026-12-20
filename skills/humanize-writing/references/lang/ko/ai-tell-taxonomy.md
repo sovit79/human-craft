@@ -82,6 +82,19 @@ character compounds that would feel stiff in natural spoken Korean writing.
 
 ---
 
+## KO-G · Translationese syntax (번역체 구문)
+
+| Severity | Pattern |
+|---|---|
+| S2 | "~에 대해(서)" / "~에 있어서" / "~를 통해" / "~에 의해" as default connectors where a particle or plain verb would do |
+| S2 | "~하는 것이 가능합니다" / "~할 수 있습니다" repeated as the way to say "can" |
+| S3 | "~라는 점에서" / "~와 관련하여" / "~의 경우에는" as bureaucratic padding |
+
+**Fix:** "X에 대해 이야기합니다" → "X를 이야기합니다"; "~를 통해" → 조사 "-로/-으로" or cut;
+"~하는 것이 가능합니다" → "~할 수 있습니다" once, otherwise just "~합니다".
+
+---
+
 ## Detector output format
 
 ```json

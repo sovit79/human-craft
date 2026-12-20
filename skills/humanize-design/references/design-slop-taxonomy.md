@@ -153,5 +153,16 @@ S1s first (each alone outs the page), then thins S2 clusters, and leaves lone S3
 New patterns → candidates at the bottom, ≥2 real examples each, proposed severity + fix.
 
 ### Candidates (unpromoted)
-- *"Aurora" navbar blur with semi-transparent sticky header* — needs examples.
-- *Identical 8px-grid spacing with no rhythm variation* — needs examples.
+- *"Aurora" navbar blur with semi-transparent sticky header* — examples: `position: sticky; top: 0;
+  background: rgba(255,255,255,.6); backdrop-filter: blur(14px)` over a gradient wash (seen in
+  the same generated hero that already trips D-C glassmorphism). Needs a severity proposal.
+- *Identical 8px-grid spacing with no rhythm variation* — examples: every section gap `64px`,
+  every card padding `24px`, every list gap `8px`. Needs examples from more real pages.
+- *Monospace uppercase eyebrow label above every section* ("01 — ABOUT", "FEATURES / 02") —
+  examples: `font-family: ui-monospace; letter-spacing: .18em; text-transform: uppercase` on
+  every section kicker. Needs a severity proposal.
+- *Decorative dot-grid or grid-line backdrop behind the hero* — examples:
+  `background-image: radial-gradient(#0001 1px, transparent 1px); background-size: 24px 24px`
+  on a hero wrapper. Needs a second pass to separate it from legitimate editorial use.
+- *Noise / grain overlay added as a default texture layer* — examples: an SVG feTurbulence noise
+  div with `opacity:.06; mix-blend-mode: overlay` over every section. Needs examples.

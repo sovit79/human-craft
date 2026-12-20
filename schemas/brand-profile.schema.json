@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sovit79/human-craft/schemas/brand-profile.schema.json",
+  "title": "Human Craft Brand Profile",
+  "type": "object",
+  "required": ["schema_version", "meta", "guardrails", "donot"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "meta": {
+      "type": "object",
+      "required": ["name", "default_locale"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string" },
+        "default_locale": { "type": "string", "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$" },
+        "description": { "type": "string" }
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "required": ["change_rate"],
+      "additionalProperties": false,
+      "properties": {
+        "change_rate": { "$ref": "#/$defs/changeRate" },
+        "max_passes": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "fix_severities": {
+          "type": "array",
+          "items": { "enum": ["S1", "S2", "S3"] },
+          "uniqueItems": true
+        },
+        "target_grade": { "enum": ["A", "B"] },
+        "strict_donot_failure": { "type": "boolean" }
+      }
+    },
+    "donot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "extractors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "numbers_and_units": { "type": "boolean" },
+            "dates_and_times": { "type": "boolean" },
+            "currencies_and_percents": { "type": "boolean" },
+            "direct_quotes": { "type": "boolean" },
+            "urls_emails_code": { "type": "boolean" },
+            "model_codes": { "type": "boolean" },
+            "capitalized_proper_nouns": { "type": "boolean" },
+            "acronyms": { "type": "boolean" }
+          }
+        },
+        "allow_thousand_separator_change": { "type": "boolean" },
+        "fail_on_added_numbers": { "type": "boolean" },
+        "terms": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "required": ["term"],
+                "additionalProperties": false,
+                "properties": {
+                  "term": { "type": "string", "minLength": 1 },
+                  "case_sensitive": { "type": "boolean" },
+                  "note": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "pattern"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "pattern": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "flags": { "type": "string", "pattern": "^[dgimsuvy]*$" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "writing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tone_keywords": { "type": "array", "items": { "type": "string" } },
+            "avoid_keywords": { "type": "array", "items": { "type": "string" } },
+            "formality_default": { "enum": ["plain", "polite_plain", "formal", "casual"] },
+            "sentence_rhythm": { "type": "string" }
+          }
+        },
+        "banned_patterns": {
+          "type": "object",
+          "propertyNames": { "type": "string", "pattern": "^[a-z]{2}$" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "s1": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "s2": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "s3": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        },
+        "preferred_terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["replace", "with"],
+            "additionalProperties": false,
+            "properties": {
+              "replace": { "type": "string", "minLength": 1 },
+              "with": { "type": "string" },
+              "locale": { "type": "string" }
+            }
+          }
+        },
+        "few_shot_samples": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["channel", "locale", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "channel": { "type": "string" },
+              "locale": { "type": "string" },
+              "text": { "type": "string", "minLength": 10 }
+            }
+          }
+        },
+        "presets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "formality": { "enum": ["plain", "polite_plain", "formal", "casual"] },
+              "fix_severities": {
+                "type": "array",
+                "items": { "enum": ["S1", "S2", "S3"] },
+                "uniqueItems": true
+              },
+              "max_sentence_chars": { "type": "integer", "minimum": 20 },
+              "emoji_policy": { "enum": ["none", "minimal", "allowed"] },
+              "change_rate": { "$ref": "#/$defs/changeRate" }
+            }
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens": { "type": "object" },
+        "identity_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style_archetype": { "type": "string" },
+            "must_keep": { "type": "array", "items": { "type": "string" } },
+            "avoid": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "a11y_min": { "enum": ["WCAG-A", "WCAG-AA", "WCAG-AAA"] }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visual_direction": { "type": "object" },
+        "negative_constraints": { "type": "array", "items": { "type": "string" } },
+        "protected_subjects": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "changeRate": {
+      "type": "object",
+      "required": ["warn_ratio", "hard_ceiling_ratio"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": { "enum": ["char", "word"] },
+        "warn_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "hard_ceiling_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

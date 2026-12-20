@@ -1,7 +1,7 @@
 # Writing AI-tell taxonomy — Portuguese / Brazilian (Português / Português Brasileiro)
 
 Language-specific extension for `humanize-writing`. Load **after** the universal taxonomy
-(`taxonomy.md`). Universal tells (W-D through W-L) apply to Portuguese prose too.
+(`writing-taxonomy.md`). Universal tells (W-D through W-L) apply to Portuguese prose too.
 
 > Brazilian Portuguese is the primary target (largest user base); EU-PT notes marked explicitly.
 > Source: cross-checked against AI-generated Brazilian Portuguese content (2025–2026), "marcadores
