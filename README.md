@@ -10,6 +10,8 @@
 [![Version](https://img.shields.io/badge/version-0.2.0-2EC4D6.svg)](CHANGELOG.md)
 [![Multi-AI](https://img.shields.io/badge/Also%20works%20in-Codex%20%7C%20Gemini%20%7C%20Copilot%20%7C%20Cursor-4A90D9.svg)](#ai-platform-support)
 
+**🔍 [Try the free AI Slop Checker — KO · JA · EN, 100% in-browser](https://sovit79.github.io/human-craft/?utm_source=github&utm_medium=organic&utm_campaign=human-craft&utm_content=readme_top_v1)**
+
 English · [한국어](#한국어)
 
 ---
@@ -477,6 +479,7 @@ node scripts/verify-donot.mjs --orig draft.md --repaired fixed.md --profile bran
 ### 같은 제작자의 도구
 - **[MySkill](https://myskill.cloud/?utm_source=github&utm_medium=organic&utm_campaign=myskill&utm_content=readme_human_craft_v1)** — 에이전트 스킬을 URL 하나로 공유하는 개인 스킬 서버(Markdown + MCP, 무료로 시작).
 - **[yt-llm-subtitle](https://sovit79.github.io/yt-llm-subtitle/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_v1)** — 유튜브 자막 번역 확장. [비용 계산기](https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_calc_v1)에서 내 API 키(0원)와 크레딧 요금을 비교.
+- **[AI Slop Checker](https://sovit79.github.io/human-craft/?utm_source=github&utm_medium=organic&utm_campaign=human-craft&utm_content=readme_human_craft_v1)** — 브라우저에서 AI 틀(슬롭) 점수를 매기는 무료 페이지 (KO · JA · EN).
 
 이 레포는 [`epoko77-ai/im-not-ai`](https://github.com/epoko77-ai/im-not-ai)(한글 글 특화)와
 [revfactory/harness](https://github.com/revfactory/harness) 아키텍처에서 영감을 받아,
