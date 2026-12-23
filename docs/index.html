@@ -137,6 +137,18 @@ mark.sev-S3{background:var(--s3-soft);text-decoration:underline dotted var(--s3)
 .cta a.primary:hover{background:var(--accent-ink)}
 .cta a.ghost{display:inline-block;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:2px;padding:4px 0}
 .cta a.ghost:hover{color:var(--ink)}
+.ads{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--tint)}
+.adsHead{display:grid;gap:4px;margin-bottom:10px}
+.ads h2{margin:0}
+.adsNote{margin:0;font-size:12px;color:var(--muted)}
+.adList{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.adList li{display:grid}
+@media (min-width:640px){.adList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ad{display:grid;gap:2px;align-content:space-between;height:100%;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--paper);min-height:44px}
+.ad:hover{border-color:var(--accent)}
+.adSrc{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink)}
+.adName{font-size:13.5px;font-weight:700;line-height:1.35}
+.adGo{font-size:12px;color:var(--muted);margin-top:2px}
 footer{margin-top:20px;font-size:12px;color:var(--muted)}
 noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
 @media (prefers-reduced-motion: no-preference){
@@ -240,6 +252,27 @@ noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
       <a class="primary" href="https://github.com/sovit79/human-craft" target="_blank" rel="noopener" data-i18n="ctaPrimary">human-craft 스킬 설치</a>
       <p class="ctaSub" data-i18n="ctaSub">이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).</p>
       <a class="ghost" href="https://myskill.cloud/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=myskill&amp;utm_content=slopcheck_footer_v1" target="_blank" rel="noopener" data-i18n="ctaFooter">myskill.cloud 보기</a>
+    </section>
+
+    <section class="ads" aria-labelledby="adsTitle">
+      <div class="adsHead">
+        <h2 id="adsTitle" data-i18n="adsTitle">책상 위 추천 (제휴 광고)</h2>
+        <p class="adsNote" data-i18n="adsNote">이 페이지의 추천 링크는 쿠팡 파트너스 및 AliExpress 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+      <ul class="adList">
+        <li><a class="ad" href="https://link.coupang.com/a/jCocmCTO56" target="_blank" rel="sponsored nofollow noopener">
+          <span class="adSrc">쿠팡</span>
+          <span class="adName">아이리버 Silent 듀얼모드 멀티페어링 블루투스 무소음 무선 키보드, 라벤더, MWK601, 제조사축</span>
+          <span class="adGo" data-i18n="adsGo">상품 보기 →</span></a></li>
+        <li><a class="ad" href="https://link.coupang.com/a/joTLhC3ZnM" target="_blank" rel="sponsored nofollow noopener">
+          <span class="adSrc">쿠팡</span>
+          <span class="adName">오브리즈 프리미엄 논슬립 와이드 대형 가죽 데스크매트 장패드, 올리브카키</span>
+          <span class="adGo" data-i18n="adsGo">상품 보기 →</span></a></li>
+        <li><a class="ad" href="https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxh4z9fR2TrCluJNWuMolQanau1HjABUIV7o88C7FNSKSFrPxqR7mXoWJnuQLOf7zuk5yi0egE48m1ulDTAuZAR0kd2E94hqdvirvhHKXM8ixD0mfMA01dxUYxJCNJXLEhlHgH4NyfDncyrnkbJuSKukvBofcAcXEMQrbXeSTZJN1NgdmOEv9owRQJKeGVSefnu8Ez9m8ILhvmjkKVg9z8nBKJf66V9n8DwDNzrNjuoRdqZA7MyroOJevMA1unk9W17DFIfkvuQAyoxkEs0TLhVcfp8RnabRCdzxhOQpwWfn0xfZV3KBOlpPhit1rWu4USzWwEOsSsCWnAoQJ7WI1p3QYjVBi8IXzGUd7Lh7fyOmRCw9r1Y5I5lJlp0JVxydxPM3V53y6yDr6Bzm3KxoxJ2QYVYD7UTROIOMJy0hhRV7lxhj4CGRI8ceznooQDjnAeRrejNfUs66DaKDIASuQz9WD9uxBO7AbkjENaABQmeFaN8srYR1VhyOcWgyYil3jixH60kmdT14juKJQSf4srEpsvKRJsovizNhfwO1N17JJHBa0AFRstUHdZFdv4Co65T7NayVm8uNYHOXtGDOvl5zStSD1wRZ1vPsK9OlHTm1rrsYNHk4y8qmSoMfSvmqOVYSl0FFiHZVR85MY3cOtWuhH" target="_blank" rel="sponsored nofollow noopener">
+          <span class="adSrc">AliExpress</span>
+          <span class="adName">LED 모니터 라이트 바 (리모컨 무단계 조광, 스크린 걸이형)</span>
+          <span class="adGo" data-i18n="adsGo">상품 보기 →</span></a></li>
+      </ul>
     </section>
 
     <footer>
@@ -666,7 +699,10 @@ function scanText(raw) {
       msgUnsupported: '한국어·일본어·영어 텍스트만 지원합니다.',
       per100Tpl: '{v} / 100단위', cvUniform: '균일', cvVaried: '기복 있음', docLevelLabel: '문서 전체',
       ctaPrimary: 'human-craft 스킬 설치', ctaSub: '이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).',
-      ctaFooter: 'myskill.cloud 보기', footerCredit: '규칙 출처: human-craft (MIT) · 브라우저에서만 동작 · 서버 없음'
+      ctaFooter: 'myskill.cloud 보기',
+      adsTitle: '책상 위 추천 (제휴 광고)',
+      adsNote: '이 페이지의 추천 링크는 쿠팡 파트너스 및 AliExpress 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+      adsGo: '상품 보기 →', footerCredit: '규칙 출처: human-craft (MIT) · 브라우저에서만 동작 · 서버 없음'
     },
     en: {
       brandTag: 'Free · 100% in-browser', langLabel: 'Interface language', scoreOf: 'Slop score',
@@ -691,7 +727,10 @@ function scanText(raw) {
       msgUnsupported: 'Only Korean, Japanese, and English text is supported.',
       per100Tpl: '{v} per 100 units', cvUniform: 'uniform', cvVaried: 'varied', docLevelLabel: 'Whole document',
       ctaPrimary: 'Install the human-craft skill', ctaSub: 'The rules and skills that remove these tells are open source on GitHub (MIT).',
-      ctaFooter: 'Visit myskill.cloud', footerCredit: 'Rule source: human-craft (MIT) · runs only in your browser · no server'
+      ctaFooter: 'Visit myskill.cloud',
+      adsTitle: 'Desk picks (affiliate ads)',
+      adsNote: 'Recommendation links here are part of the Coupang Partners and AliExpress affiliate programs: we earn a small commission on purchases made through them, at no extra cost to you.',
+      adsGo: 'View product →', footerCredit: 'Rule source: human-craft (MIT) · runs only in your browser · no server'
     },
     ja: {
       brandTag: '無料・100%ブラウザ内処理', langLabel: '表示言語', scoreOf: 'スロップスコア',
@@ -716,7 +755,10 @@ function scanText(raw) {
       msgUnsupported: '韓国語・日本語・英語のテキストのみ対応しています。',
       per100Tpl: '{v} / 100単位', cvUniform: '均一', cvVaried: '起伏あり', docLevelLabel: '文書全体',
       ctaPrimary: 'human-craft スキルをインストール', ctaSub: 'この型を消すルールとスキルはGitHubで公開しています（MIT）。',
-      ctaFooter: 'myskill.cloud を見る', footerCredit: 'ルール出典: human-craft (MIT)・ブラウザ内のみで動作・サーバーなし'
+      ctaFooter: 'myskill.cloud を見る',
+      adsTitle: 'デスク周りおすすめ（アフィリエイト広告）',
+      adsNote: 'このページの紹介リンクは、CoupangパートナーズおよびAliExpressアフィリエイトプログラムの活動の一環です。リンク経由でご購入いただくと、当方に少額の紹介料が入ります（価格は変わりません）。',
+      adsGo: '商品を見る →', footerCredit: 'ルール出典: human-craft (MIT)・ブラウザ内のみで動作・サーバーなし'
     }
   };
 
