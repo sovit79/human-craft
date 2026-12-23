@@ -373,6 +373,13 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add a tell pattern or a language pac
 
 ---
 
+## From the same maker
+
+- **[MySkill](https://myskill.cloud/?utm_source=github&utm_medium=organic&utm_campaign=myskill&utm_content=readme_human_craft_v1)** — one URL for your agent skills: served as Markdown + MCP (`llms.txt`), free to start.
+- **[yt-llm-subtitle](https://sovit79.github.io/yt-llm-subtitle/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_v1)** — YouTube subtitle translation extension; the [cost calculator](https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_calc_v1) compares BYOK (0 KRW) with credit pricing.
+
+---
+
 ## License & ethics
 
 MIT (code & taxonomies). The taxonomies are free for research and education.
@@ -466,6 +473,10 @@ node scripts/verify-donot.mjs --orig draft.md --repaired fixed.md --profile bran
 - [`CHANGELOG.md`](CHANGELOG.md) — v0.2 변경점
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — 패턴·언어팩·스캐너 규칙 추가 방법
 - [`desktop/SETUP.md`](desktop/SETUP.md) — Claude Desktop 프로젝트 설치
+
+### 같은 제작자의 도구
+- **[MySkill](https://myskill.cloud/?utm_source=github&utm_medium=organic&utm_campaign=myskill&utm_content=readme_human_craft_v1)** — 에이전트 스킬을 URL 하나로 공유하는 개인 스킬 서버(Markdown + MCP, 무료로 시작).
+- **[yt-llm-subtitle](https://sovit79.github.io/yt-llm-subtitle/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_v1)** — 유튜브 자막 번역 확장. [비용 계산기](https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_calc_v1)에서 내 API 키(0원)와 크레딧 요금을 비교.
 
 이 레포는 [`epoko77-ai/im-not-ai`](https://github.com/epoko77-ai/im-not-ai)(한글 글 특화)와
 [revfactory/harness](https://github.com/revfactory/harness) 아키텍처에서 영감을 받아,
