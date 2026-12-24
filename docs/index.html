@@ -49,7 +49,7 @@ header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-conte
 .brand .name{font-weight:800;letter-spacing:-.01em}
 .brand .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--paper)}
 .langs{display:flex;gap:4px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px}
-.lang{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px}
+.lang{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
 .lang.is-on{background:var(--ink);color:var(--paper)}
 .hero{padding:18px 0 10px}
 h1{font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.12;margin:0 0 8px;letter-spacing:-.02em}
@@ -69,10 +69,11 @@ textarea::placeholder{color:var(--muted)}
 .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
 .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .samplesLabel{font-size:13px;color:var(--muted);width:100%}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:44px}
 .chip:hover{border-color:var(--accent);color:var(--accent-ink)}
 .msg{margin:12px 0 0;font-size:14px;border-left:3px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:0 8px 8px 0}
 .result{margin-top:22px;display:grid;gap:16px}
+.result[hidden]{display:none}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .scoreCard{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .dial{--score:0;--ring:var(--muted);width:124px;height:124px;flex:0 0 auto;border-radius:50%;
@@ -135,7 +136,7 @@ mark.sev-S3{background:var(--s3-soft);text-decoration:underline dotted var(--s3)
 .cta a.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;text-decoration:none;min-height:46px;text-align:center}
 @media (prefers-color-scheme: dark){.cta a.primary{color:#1a0d06}}
 .cta a.primary:hover{background:var(--accent-ink)}
-.cta a.ghost{display:inline-block;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:2px;padding:4px 0}
+.cta a.ghost{display:inline-block;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:2px;padding:12px 0}
 .cta a.ghost:hover{color:var(--ink)}
 .ads{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--tint)}
 .adsHead{display:grid;gap:4px;margin-bottom:10px}
@@ -791,6 +792,7 @@ function scanText(raw) {
   function applyLang(lang) {
     if (!I18N[lang]) lang = 'ko';
     uiLang = lang;
+    document.documentElement.lang = lang;
     var btns = document.querySelectorAll('.lang');
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].getAttribute('data-lang') === lang;
