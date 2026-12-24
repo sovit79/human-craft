@@ -378,7 +378,9 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add a tell pattern or a language pac
 ## From the same maker
 
 - **[MySkill](https://myskill.cloud/?utm_source=github&utm_medium=organic&utm_campaign=myskill&utm_content=readme_human_craft_v1)** — one URL for your agent skills: served as Markdown + MCP (`llms.txt`), free to start.
-- **[yt-llm-subtitle](https://sovit79.github.io/yt-llm-subtitle/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_v1)** — YouTube subtitle translation extension; the [cost calculator](https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_calc_v1) compares BYOK (0 KRW) with credit pricing.
+- **[yt-llm-subtitle](https://sovit79.github.io/yt-llm-subtitle/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_v1)** — YouTube subtitle translation extension; the [cost calculator](https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=github&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_human_craft_calc_v1) compares BYOK (0 KRW) with credit pricing. **[EN](https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=humancraft&utm_medium=organic&utm_campaign=yt-llm-subtitle&utm_content=readme_en_v1)** — **$5 PayPal, 6,000 credits, 7-day refund** (no Korean payment method needed).
+- **Coming soon:** **n8n Telegram Bot Pack ($19)** — 3 bots + setup guide; waitlist/page link once live and UTM-ready.
+- *Paid products from the same maker (yt-llm-subtitle and n8n Telegram Bot Pack) — not affiliate links or third-party recommendations.*
 
 ---
 
