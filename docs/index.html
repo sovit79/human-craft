@@ -251,6 +251,7 @@ noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
     <section class="cta">
       <a class="primary" href="https://github.com/sovit79/human-craft" target="_blank" rel="noopener" data-i18n="ctaPrimary">human-craft 스킬 설치</a>
       <p class="ctaSub" data-i18n="ctaSub">이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).</p>
+      <a class="ghost" id="afterResultCta" href="https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=landing_after_result_v1" data-href-ko="https://sovit79.github.io/yt-llm-subtitle/calc/?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=landing_after_result_v1" data-href-en="https://sovit79.github.io/yt-llm-subtitle/calc/en/?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=end_v1" target="_blank" rel="noopener" data-i18n="ctaAfterResult">🇰🇷 유튜브 자막, 내 LLM 키 없이 ₩3,000으로 300시간 — 비용 계산해보기 →</a>
       <a class="ghost" href="https://myskill.cloud/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=myskill&amp;utm_content=slopcheck_footer_v1" target="_blank" rel="noopener" data-i18n="ctaFooter">myskill.cloud 보기</a>
     </section>
 
@@ -700,6 +701,7 @@ function scanText(raw) {
       per100Tpl: '{v} / 100단위', cvUniform: '균일', cvVaried: '기복 있음', docLevelLabel: '문서 전체',
       ctaPrimary: 'human-craft 스킬 설치', ctaSub: '이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).',
       ctaFooter: 'myskill.cloud 보기',
+      ctaAfterResult: '🇰🇷 유튜브 자막, 내 LLM 키 없이 ₩3,000으로 300시간 — 비용 계산해보기 →',
       adsTitle: '책상 위 추천 (제휴 광고)',
       adsNote: '이 페이지의 추천 링크는 쿠팡 파트너스 및 AliExpress 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
       adsGo: '상품 보기 →', footerCredit: '규칙 출처: human-craft (MIT) · 브라우저에서만 동작 · 서버 없음'
@@ -728,6 +730,7 @@ function scanText(raw) {
       per100Tpl: '{v} per 100 units', cvUniform: 'uniform', cvVaried: 'varied', docLevelLabel: 'Whole document',
       ctaPrimary: 'Install the human-craft skill', ctaSub: 'The rules and skills that remove these tells are open source on GitHub (MIT).',
       ctaFooter: 'Visit myskill.cloud',
+      ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
       adsTitle: 'Desk picks (affiliate ads)',
       adsNote: 'Recommendation links here are part of the Coupang Partners and AliExpress affiliate programs: we earn a small commission on purchases made through them, at no extra cost to you.',
       adsGo: 'View product →', footerCredit: 'Rule source: human-craft (MIT) · runs only in your browser · no server'
@@ -756,6 +759,7 @@ function scanText(raw) {
       per100Tpl: '{v} / 100単位', cvUniform: '均一', cvVaried: '起伏あり', docLevelLabel: '文書全体',
       ctaPrimary: 'human-craft スキルをインストール', ctaSub: 'この型を消すルールとスキルはGitHubで公開しています（MIT）。',
       ctaFooter: 'myskill.cloud を見る',
+      ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
       adsTitle: 'デスク周りおすすめ（アフィリエイト広告）',
       adsNote: 'このページの紹介リンクは、CoupangパートナーズおよびAliExpressアフィリエイトプログラムの活動の一環です。リンク経由でご購入いただくと、当方に少額の紹介料が入ります（価格は変わりません）。',
       adsGo: '商品を見る →', footerCredit: 'ルール出典: human-craft (MIT)・ブラウザ内のみで動作・サーバーなし'
@@ -799,6 +803,8 @@ function scanText(raw) {
     for (var k = 0; k < phs.length; k++) phs[k].setAttribute('placeholder', t(phs[k].getAttribute('data-i18n-ph')));
     var arias = document.querySelectorAll('[data-i18n-aria]');
     for (var m = 0; m < arias.length; m++) arias[m].setAttribute('aria-label', t(arias[m].getAttribute('data-i18n-aria')));
+    var afterResultCta = $('afterResultCta');
+    if (afterResultCta) afterResultCta.setAttribute('href', afterResultCta.getAttribute(lang === 'ko' ? 'data-href-ko' : 'data-href-en'));
     updateCount();
     if (lastResult) renderResult(lastResult);
     if (lastError) showError(lastError);
