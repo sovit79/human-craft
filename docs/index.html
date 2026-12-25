@@ -156,6 +156,12 @@ footer{margin-top:20px;font-size:12px;color:var(--muted)}
 .installCmds pre{margin:0;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
 .installCmds pre code{white-space:pre;border:0;padding:0;background:transparent;color:var(--ink);font-size:12px;font-weight:400}
 .zipLink{margin-top:8px;font-size:12.5px;color:var(--muted)}.zipLink a{color:var(--accent-ink)}
+.funnelSteps{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.funnelSteps ol{margin:6px 0 0;padding-left:20px}
+.funnelSteps li{margin:2px 0}
+.funnelNote{margin-top:6px;font-size:12px;color:var(--muted)}
+.zipBtn{display:inline-block;margin-top:4px;padding:8px 14px;border-radius:8px;background:var(--accent-ink);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.zipBtn:hover{opacity:.9}
 noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
 @media (prefers-reduced-motion: no-preference){
   .btn,.chip,.lang,.cta a{transition:background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out}
@@ -211,7 +217,16 @@ noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
       <pre><code>claude plugin marketplace add sovit79/human-craft
 claude plugin install human-craft@human-craft</code></pre>
     </section>
-    <p class="zipLink"><a href="https://github.com/sovit79/human-craft/releases/download/v0.2.0/human-craft-v0.2.0.zip">소스 zip 받기 (v0.2.0)</a></p>
+    <p class="zipLink"><a class="zipBtn" href="https://github.com/sovit79/human-craft/releases/download/v0.2.0/human-craft-v0.2.0.zip">소스 zip 받기 (v0.2.0)</a></p>
+    <div class="funnelSteps" aria-label="zip 설치 3단계">
+      <p class="cmdLabel">zip으로 설치하려면 이 3단계만 따라 하세요</p>
+      <ol>
+        <li>위 버튼으로 zip을 내려받기</li>
+        <li>압축을 풀고, 풀린 폴더 안의 SKILL.md를 확인하기</li>
+        <li>그 폴더를, 쓰는 에이전트의 스킬 폴더에 폴더째 넣기 — Claude Code는 명령 설치, 다른 에이전트는 이 방식입니다</li>
+      </ol>
+      <p class="funnelNote">주의: 다운로드만으로는 설치가 끝나지 않습니다. 압축 해제와 폴더 넣기까지 마쳐야 끝입니다.</p>
+    </div>
 
     <section id="result" class="result" hidden aria-live="polite">
       <div class="card scoreCard">
