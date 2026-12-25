@@ -134,6 +134,8 @@ mark.sev-S3{background:var(--s3-soft);text-decoration:underline dotted var(--s3)
 .notice p{margin:0}
 .cta{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:10px}
 .ctaSub{margin:0;font-size:14px;color:var(--muted)}
+.wlCta{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-size:14px}
+.wlCta a{display:block;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 .cta a.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-ink);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;text-decoration:none;min-height:46px;text-align:center}
 @media (prefers-color-scheme: dark){.cta a.primary{color:#1a0d06}}
 .cta a.primary:hover{background:#842a07}
@@ -205,6 +207,7 @@ noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
       <p class="lede" data-i18n="sub">붙여넣은 글에서 AI 틀이 남긴 문장과 상투 패턴을 찾아 점수로 보여줍니다. 한국어 · 일본어 · 영어. 가입 없음, 업로드 없음.</p>
       <p class="zipLink" style="margin-top:14px"><a class="zipBtn" href="https://github.com/sovit79/human-craft/releases/download/v0.2.0/human-craft-v0.2.0.zip" download>소스 zip 바로 받기 (v0.2.0) ↓</a></p>
       <p class="zipLink"><a href="./guide-ai-writing.html?utm_source=landing&amp;utm_medium=internal&amp;utm_campaign=guide_ai_writing&amp;utm_content=hero_guide_link_v1">AI가 쓴 글 구분법 — 영문 가이드 (EN) →</a></p>
+      <p class="zipLink"><a href="./guide-ai-design-slop.html?utm_source=landing&amp;utm_medium=internal&amp;utm_campaign=guide_design_slop&amp;utm_content=hero_guide_link_v1">AI 디자인 slop 구분법 — 영문 가이드 (EN) →</a></p>
     </section>
 
     <section class="panel" aria-labelledby="inputLabel">
@@ -287,6 +290,7 @@ claude plugin install human-craft@human-craft</code></pre>
         </div>
         <div id="findings"></div>
       </div>
+      <p class="wlCta"><a href="#wlTitle" data-i18n="wlCta">Pro 대기명단 →</a></p>
     </section>
 
     <section class="notice" id="notice">
@@ -760,6 +764,7 @@ function scanText(raw) {
       ctaAfterResult: '🇰🇷 유튜브 자막, 내 LLM 키 없이 ₩3,000으로 300시간 — 비용 계산해보기 →',
       wlTitle: 'human-craft Pro 대기명단', wlNote: '가격·결제는 아직 없습니다. $9 런칭 예정이며, 연락은 한 번만 드립니다.',
       wlLabel: '이메일', wlPh: 'you@example.com', wlBtn: 'Pro 대기명단 등록',
+      wlCta: 'Pro 대기명단 →',
       adsTitle: '책상 위 추천 (제휴 광고)',
       adsNote: '이 페이지의 추천 링크는 쿠팡 파트너스 및 AliExpress 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
       adsGo: '상품 보기 →', footerCredit: '규칙 출처: human-craft (MIT) · 브라우저에서만 동작 · 서버 없음'
@@ -791,6 +796,7 @@ function scanText(raw) {
       ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
       wlTitle: 'human-craft Pro waitlist', wlNote: 'No pricing or checkout yet. Planned at $9 — one email only.',
       wlLabel: 'Email', wlPh: 'you@example.com', wlBtn: 'Join the Pro waitlist',
+      wlCta: 'Pro waitlist →',
       adsTitle: 'Desk picks (affiliate ads)',
       adsNote: 'Recommendation links here are part of the Coupang Partners and AliExpress affiliate programs: we earn a small commission on purchases made through them, at no extra cost to you.',
       adsGo: 'View product →', footerCredit: 'Rule source: human-craft (MIT) · runs only in your browser · no server'
@@ -822,6 +828,7 @@ function scanText(raw) {
       ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
       wlTitle: 'human-craft Pro ウェイトリスト', wlNote: '価格・決済はまだありません。$9で公開予定、ご連絡は一度だけです。',
       wlLabel: 'メールアドレス', wlPh: 'you@example.com', wlBtn: 'Pro ウェイトリストに登録',
+      wlCta: 'Pro ウェイトリスト →',
       adsTitle: 'デスク周りおすすめ（アフィリエイト広告）',
       adsNote: 'このページの紹介リンクは、CoupangパートナーズおよびAliExpressアフィリエイトプログラムの活動の一環です。リンク経由でご購入いただくと、当方に少額の紹介料が入ります（価格は変わりません）。',
       adsGo: '商品を見る →', footerCredit: 'ルール出典: human-craft (MIT)・ブラウザ内のみで動作・サーバーなし'
@@ -1087,14 +1094,25 @@ function scanText(raw) {
         runScan();
       });
     }
-    applyLang('ko');
+    var qlang = null;
+    try { qlang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    applyLang(qlang === 'en' ? 'en' : 'ko');
   });
 })();
 </script>
 <script id="wl">
 (function () {
-  var API = 'https://human-craft-waitlist.sovit79.workers.dev/waitlist';
+  var API_BASE = 'https://human-craft-waitlist.sovit79.workers.dev';
+  var API = API_BASE + '/waitlist';
   var SOURCE = 'landing_waitlist';
+  function channel() {
+    try { var s = (new URLSearchParams(location.search).get('utm_source') || 'direct').toLowerCase().replace(/[^a-z0-9_:-]/g, '_').slice(0, 64); return s || 'direct'; }
+    catch (e) { return 'direct'; }
+  }
+  function beacon(e) {
+    try { fetch(API_BASE + '/waitlist/beacon?e=' + e + '&s=' + encodeURIComponent(channel()), { method: 'GET', keepalive: true }).catch(function () {}); }
+    catch (err) {}
+  }
   var MSG = {
     ko: { ok: '등록됐어요. 런칭할 때 한 번만 연락드립니다.', okDup: '이미 등록된 이메일이에요. 런칭할 때 한 번만 연락드립니다.', badEmail: '이메일 주소를 확인해 주세요.', limit: '시도가 많아요. 잠시 뒤에 다시 시도해 주세요.', fail: '지금은 등록할 수 없어요. 잠시 뒤에 다시 시도해 주세요.' },
     en: { ok: 'You are on the list. One email when Pro launches.', okDup: 'This email is already on the list. One email when Pro launches.', badEmail: 'Check the email address and try again.', limit: 'Too many attempts. Try again in a few minutes.', fail: 'Could not sign up right now. Try again in a few minutes.' },
@@ -1103,6 +1121,7 @@ function scanText(raw) {
   function lang() { return MSG[document.documentElement.lang] ? document.documentElement.lang : 'ko'; }
   function show(p, text, cls) { p.className = 'msg wlMsg ' + cls; p.textContent = text; p.hidden = false; }
   document.addEventListener('DOMContentLoaded', function () {
+    beacon('view');
     var form = document.getElementById('wlForm');
     if (!form || !window.fetch) return;
     var email = document.getElementById('wlEmail');
@@ -1115,6 +1134,7 @@ function scanText(raw) {
       var v = String(email.value || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)) { show(msg, m.badEmail, 'wlErr'); email.focus(); return; }
       email.disabled = true; btn.disabled = true;
+      beacon('submit');
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, source: SOURCE }) })
         .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: null }; }); })
         .then(function (x) {
