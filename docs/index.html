@@ -167,6 +167,16 @@ footer{margin-top:20px;font-size:12px;color:var(--muted)}
 @media (prefers-color-scheme: dark){.zipBtn{color:#1a0d06}}
 .inputHint{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
 noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wl h2{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+.wlForm{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.wlForm input{flex:1 1 220px;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit}
+.wlForm input::placeholder{color:var(--muted)}
+.wlForm input:disabled,.wlForm .btn:disabled{opacity:.6}
+.wlForm .btn:disabled{cursor:progress}
+.wlMsg{margin:0}
+.wlOk{border-left-color:var(--ok);background:var(--ok-soft)}
+.wlErr{border-left-color:var(--s1);background:var(--s1-soft)}
 @media (prefers-reduced-motion: no-preference){
   .btn,.chip,.lang,.cta a{transition:background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out}
   .result{animation:rise .28s ease-out}
@@ -288,6 +298,17 @@ claude plugin install human-craft@human-craft</code></pre>
       <p class="ctaSub" data-i18n="ctaSub">이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).</p>
       <a class="ghost" id="afterResultCta" href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=landing_after_result_v1" data-href-ko="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=landing_after_result_v1" data-href-en="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=humancraft&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=end_v1" target="_blank" rel="noopener" data-i18n="ctaAfterResult">🇰🇷 유튜브 자막, 내 LLM 키 없이 ₩3,000으로 300시간 — 비용 계산해보기 →</a>
       <a class="ghost" href="https://myskill.cloud/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=myskill&amp;utm_content=slopcheck_footer_v1" target="_blank" rel="noopener" data-i18n="ctaFooter">myskill.cloud 보기</a>
+    </section>
+
+    <section class="cta wl" aria-labelledby="wlTitle">
+      <h2 id="wlTitle" data-i18n="wlTitle">human-craft Pro 대기명단</h2>
+      <p class="ctaSub" data-i18n="wlNote">가격·결제는 아직 없습니다. $9 런칭 예정이며, 연락은 한 번만 드립니다.</p>
+      <form id="wlForm" class="wlForm" novalidate>
+        <label class="srOnly" for="wlEmail" data-i18n="wlLabel">이메일</label>
+        <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" data-i18n-ph="wlPh">
+        <button type="submit" id="wlBtn" class="btn primary" data-i18n="wlBtn">Pro 대기명단 등록</button>
+      </form>
+      <p id="wlMsg" class="msg wlMsg" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section class="ads" aria-labelledby="adsTitle">
@@ -737,6 +758,8 @@ function scanText(raw) {
       ctaPrimary: 'human-craft 스킬 설치', ctaSub: '이 틀을 지우는 규칙과 스킬은 GitHub에 공개돼 있습니다 (MIT).',
       ctaFooter: 'myskill.cloud 보기',
       ctaAfterResult: '🇰🇷 유튜브 자막, 내 LLM 키 없이 ₩3,000으로 300시간 — 비용 계산해보기 →',
+      wlTitle: 'human-craft Pro 대기명단', wlNote: '가격·결제는 아직 없습니다. $9 런칭 예정이며, 연락은 한 번만 드립니다.',
+      wlLabel: '이메일', wlPh: 'you@example.com', wlBtn: 'Pro 대기명단 등록',
       adsTitle: '책상 위 추천 (제휴 광고)',
       adsNote: '이 페이지의 추천 링크는 쿠팡 파트너스 및 AliExpress 제휴 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
       adsGo: '상품 보기 →', footerCredit: '규칙 출처: human-craft (MIT) · 브라우저에서만 동작 · 서버 없음'
@@ -766,6 +789,8 @@ function scanText(raw) {
       ctaPrimary: 'Install the human-craft skill', ctaSub: 'The rules and skills that remove these tells are open source on GitHub (MIT).',
       ctaFooter: 'Visit myskill.cloud',
       ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
+      wlTitle: 'human-craft Pro waitlist', wlNote: 'No pricing or checkout yet. Planned at $9 — one email only.',
+      wlLabel: 'Email', wlPh: 'you@example.com', wlBtn: 'Join the Pro waitlist',
       adsTitle: 'Desk picks (affiliate ads)',
       adsNote: 'Recommendation links here are part of the Coupang Partners and AliExpress affiliate programs: we earn a small commission on purchases made through them, at no extra cost to you.',
       adsGo: 'View product →', footerCredit: 'Rule source: human-craft (MIT) · runs only in your browser · no server'
@@ -795,6 +820,8 @@ function scanText(raw) {
       ctaPrimary: 'human-craft スキルをインストール', ctaSub: 'この型を消すルールとスキルはGitHubで公開しています（MIT）。',
       ctaFooter: 'myskill.cloud を見る',
       ctaAfterResult: 'Watching YouTube in another language? $5 for 6,000 subtitle credits (≈545 hours) — estimate cost →',
+      wlTitle: 'human-craft Pro ウェイトリスト', wlNote: '価格・決済はまだありません。$9で公開予定、ご連絡は一度だけです。',
+      wlLabel: 'メールアドレス', wlPh: 'you@example.com', wlBtn: 'Pro ウェイトリストに登録',
       adsTitle: 'デスク周りおすすめ（アフィリエイト広告）',
       adsNote: 'このページの紹介リンクは、CoupangパートナーズおよびAliExpressアフィリエイトプログラムの活動の一環です。リンク経由でご購入いただくと、当方に少額の紹介料が入ります（価格は変わりません）。',
       adsGo: '商品を見る →', footerCredit: 'ルール出典: human-craft (MIT)・ブラウザ内のみで動作・サーバーなし'
@@ -1061,6 +1088,44 @@ function scanText(raw) {
       });
     }
     applyLang('ko');
+  });
+})();
+</script>
+<script id="wl">
+(function () {
+  var API = 'https://human-craft-waitlist.sovit79.workers.dev/waitlist';
+  var SOURCE = 'landing_waitlist';
+  var MSG = {
+    ko: { ok: '등록됐어요. 런칭할 때 한 번만 연락드립니다.', okDup: '이미 등록된 이메일이에요. 런칭할 때 한 번만 연락드립니다.', badEmail: '이메일 주소를 확인해 주세요.', limit: '시도가 많아요. 잠시 뒤에 다시 시도해 주세요.', fail: '지금은 등록할 수 없어요. 잠시 뒤에 다시 시도해 주세요.' },
+    en: { ok: 'You are on the list. One email when Pro launches.', okDup: 'This email is already on the list. One email when Pro launches.', badEmail: 'Check the email address and try again.', limit: 'Too many attempts. Try again in a few minutes.', fail: 'Could not sign up right now. Try again in a few minutes.' },
+    ja: { ok: '登録しました。公開時に一度だけご連絡します。', okDup: 'このメールは登録済みです。公開時に一度だけご連絡します。', badEmail: 'メールアドレスを確認してください。', limit: 'しばらくしてから再度お試しください。', fail: '今は登録できません。しばらくしてから再度お試しください。' }
+  };
+  function lang() { return MSG[document.documentElement.lang] ? document.documentElement.lang : 'ko'; }
+  function show(p, text, cls) { p.className = 'msg wlMsg ' + cls; p.textContent = text; p.hidden = false; }
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('wlForm');
+    if (!form || !window.fetch) return;
+    var email = document.getElementById('wlEmail');
+    var btn = document.getElementById('wlBtn');
+    var msg = document.getElementById('wlMsg');
+    function unlock() { email.disabled = false; btn.disabled = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = MSG[lang()];
+      var v = String(email.value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)) { show(msg, m.badEmail, 'wlErr'); email.focus(); return; }
+      email.disabled = true; btn.disabled = true;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, source: SOURCE }) })
+        .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: null }; }); })
+        .then(function (x) {
+          var m2 = MSG[lang()];
+          if (x.s === 200 && x.d && x.d.ok) { show(msg, x.d.added ? m2.ok : m2.okDup, 'wlOk'); form.reset(); form.hidden = true; unlock(); return; }
+          if (x.s === 400) { show(msg, m2.badEmail, 'wlErr'); unlock(); email.focus(); return; }
+          if (x.s === 429) { show(msg, m2.limit, 'wlErr'); unlock(); return; }
+          show(msg, m2.fail, 'wlErr'); unlock();
+        })
+        .catch(function () { show(msg, MSG[lang()].fail, 'wlErr'); unlock(); });
+    });
   });
 })();
 </script>
