@@ -151,6 +151,10 @@ mark.sev-S3{background:var(--s3-soft);text-decoration:underline dotted var(--s3)
 .adName{font-size:13.5px;font-weight:700;line-height:1.35}
 .adGo{font-size:12px;color:var(--muted);margin-top:2px}
 footer{margin-top:20px;font-size:12px;color:var(--muted)}
+.installCmds{margin-top:14px}
+.installCmds .cmdLabel{font-size:12px;color:var(--muted);margin:0 0 6px}
+.installCmds pre{margin:0;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.installCmds pre code{white-space:pre;border:0;padding:0;background:transparent;color:var(--ink);font-size:12px;font-weight:400}
 noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
 @media (prefers-reduced-motion: no-preference){
   .btn,.chip,.lang,.cta a{transition:background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out}
@@ -200,6 +204,12 @@ noscript p{background:var(--accent-soft);padding:10px 12px;border-radius:8px}
     </section>
 
     <p id="msg" class="msg" role="alert" hidden></p>
+
+    <section class="installCmds" aria-label="설치 명령">
+      <p class="cmdLabel">Claude Code에서 설치하려면 아래 두 명령을 실행하세요</p>
+      <pre><code>claude plugin marketplace add sovit79/human-craft
+claude plugin install human-craft@human-craft</code></pre>
+    </section>
 
     <section id="result" class="result" hidden aria-live="polite">
       <div class="card scoreCard">
