@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Skill Install: 3 Ways to Add a Skill and Confirm It Loaded — human-craft</title>
+<meta name="description" content="Install a Claude Code skill from GitHub three ways — plugin marketplace, manual copy, or CLI — then confirm it loaded. Worked example: human-craft.">
+<link rel="canonical" href="https://sovit79.github.io/human-craft/guide-claude-code-skill-install.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Claude Code Skill Install: 3 Ways to Add a Skill and Confirm It Loaded">
+<meta property="og:description" content="Install a Claude Code skill from GitHub three ways — plugin marketplace, manual copy, or CLI — then confirm it loaded. Worked example: human-craft.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sovit79.github.io/human-craft/guide-claude-code-skill-install.html">
+<meta property="og:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta property="og:image:alt" content="Claude Code Skill Install: 3 Ways to Add a Skill and Confirm It Loaded — human-craft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta name="twitter:title" content="Claude Code Skill Install: 3 Ways to Add a Skill and Confirm It Loaded">
+<meta name="twitter:description" content="Install a Claude Code skill from GitHub three ways — plugin marketplace, manual copy, or CLI — then confirm it loaded. Worked example: human-craft.">
+<link rel="alternate" hreflang="en" href="https://sovit79.github.io/human-craft/guide-claude-code-skill-install.html">
+<link rel="alternate" hreflang="ko" href="https://sovit79.github.io/human-craft/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{line-height:1.3}h2{margin-top:2rem}code{background:#f0f0f0;padding:.1em .3em;border-radius:4px}pre{background:#f6f6f6;padding:.8rem 1rem;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}.cta a{font-weight:700}ul{padding-left:1.2rem}</style>
+</head>
+<body>
+<p><a href="https://sovit79.github.io/human-craft/">← human-craft checker</a></p>
+<h1>Claude Code Skill Install: 3 Ways to Add a Skill and Confirm It Loaded</h1>
+<p>You found a skill on GitHub and want it in Claude Code. Pasting the link into chat does not install it: skills load from folders that contain a <code>SKILL.md</code> file. Three routes get one there — a plugin marketplace, a manual copy, or a CLI installer — and each ends with one question: did it load?</p>
+<h2>Where Claude Code looks for a skill</h2>
+<ul>
+<li><strong>Personal</strong> — <code>~/.claude/skills/skill-name/SKILL.md</code>. Loads in all your projects on this machine.</li>
+<li><strong>Project</strong> — <code>.claude/skills/skill-name/SKILL.md</code> inside the repository. Commit it to share with your team.</li>
+<li><strong>Plugin</strong> — <code>plugin-name/skills/skill-name/SKILL.md</code>. Loads wherever the plugin is enabled and is invoked as <code>/plugin-name:skill-name</code>.</li>
+</ul>
+<p>A skill is a folder with <code>SKILL.md</code> at its top. Its name — folder name or frontmatter <code>name</code> — is the slash command. (Claude Code docs, 2026-12-26.)</p>
+<h2>Three ways to install a Claude Code skill</h2>
+<p><strong>1. Plugin marketplace (when the repo ships a marketplace manifest).</strong> If the repository has <code>.claude-plugin/marketplace.json</code>, add it once and install by name:</p>
+<pre><code>claude plugin marketplace add owner/repo
+claude plugin install plugin-name@marketplace-name</code></pre>
+<p>In a session, use <code>/plugin marketplace add owner/repo</code> and <code>/plugin install plugin-name@marketplace-name</code>. Shell installs default to user scope; add <code>--scope project</code> or <code>--scope local</code>. Newer versions take one step: <code>claude plugin install plugin-name --marketplace owner/repo</code>.</p>
+<p><strong>2. Copy the folder by hand (works with any skill).</strong> Clone or download the repository, then copy the folder holding <code>SKILL.md</code> into your personal skills directory:</p>
+<pre><code>git clone --depth 1 https://github.com/owner/repo.git
+mkdir -p ~/.claude/skills
+cp -r repo/skills/skill-name ~/.claude/skills/</code></pre>
+<p>The folder must sit directly inside <code>skills/</code>: <code>~/.claude/skills/skill-name/SKILL.md</code>, never <code>~/.claude/skills/repo/skill-name/SKILL.md</code>. For one project, use <code>.claude/skills/</code> instead.</p>
+<p><strong>3. A CLI installer.</strong> Two third-party tools write to the same folders: <code>npx skills add owner/repo -a claude-code -g</code> (the skills CLI, Node.js 22.20+) and <code>gh skill install owner/repo skill-name --agent claude-code --scope user</code> (GitHub CLI). Neither is an Anthropic command.</p>
+<h2>Confirm the skill loaded</h2>
+<ul>
+<li><strong>Slash menu.</strong> In a session, type <code>/</code>. Personal and project skills appear by folder name; plugin skills as <code>/plugin-name:skill-name</code>.</li>
+<li><strong>Reload.</strong> Claude Code watches skill folders during a session; if a new one does not appear, run <code>/reload-skills</code>.</li>
+<li><strong>Validate.</strong> <code>claude plugin validate ~/.claude/skills</code> checks that each <code>SKILL.md</code> frontmatter parses (v2.1.233 or later).</li>
+<li><strong>Run it.</strong> Give it a real task, or ask “What skills are available?” If it is listed but never triggers, the description is the problem, not the install.</li>
+</ul>
+<h2>Why a new skill does not show up</h2>
+<ul>
+<li><strong>Folder depth.</strong> <code>SKILL.md</code> is one level too deep, or it sits loose in <code>skills/</code> instead of its own folder.</li>
+<li><strong>Wrong scope.</strong> A <code>--scope local</code> plugin exists only in the repo where you installed it; a project skill loads only inside its repo.</li>
+<li><strong>Broken frontmatter.</strong> Malformed YAML loads the skill with empty metadata: <code>/skill-name</code> works, but Claude cannot match the description. Run with <code>--debug</code> to see the parse error.</li>
+<li><strong>A weak description.</strong> Claude chooses skills from the description. Write the words a user would say.</li>
+<li><strong>Name clashes.</strong> Plugin skills keep their prefix, <code>/plugin-name:skill-name</code>, even beside a personal skill of the same name.</li>
+</ul>
+<h2>Worked example: install human-craft in Claude Code</h2>
+<p>human-craft is an MIT-licensed set of four skills that removes AI tells from prose, UI code and images: <code>humanize</code> (router), <code>humanize-writing</code>, <code>humanize-design</code>, <code>humanize-image</code>. It ships a marketplace manifest, so the plugin route takes two commands:</p>
+<pre><code>claude plugin marketplace add sovit79/human-craft
+claude plugin install human-craft@human-craft</code></pre>
+<p>Open any project and type <code>/human-craft:humanize</code>, or write <code>humanize</code> before a draft. To install them as personal skills instead, use the manual route from the <a href="https://github.com/sovit79/human-craft?utm_source=guide&amp;utm_medium=seo&amp;utm_campaign=c213_skill_install&amp;utm_content=repo_manual_v1">human-craft repository</a>:</p>
+<pre><code>git clone https://github.com/sovit79/human-craft.git
+cd human-craft
+cp -r skills/humanize-writing skills/humanize-design skills/humanize-image skills/humanize ~/.claude/skills/</code></pre>
+<p>Then invoke <code>/humanize</code> or one of the three skills directly. It is a craft tool, not a detector bypass; disclose AI help where required.</p>
+<h2>FAQ</h2>
+<p><strong>Where do Claude Code skills go?</strong><br>Personal: <code>~/.claude/skills/skill-name/SKILL.md</code>. Project: <code>.claude/skills/skill-name/SKILL.md</code> in the repo. Plugin skills stay inside the plugin folder and take the plugin prefix.</p>
+<p><strong>How do I install a Claude Code skill from GitHub?</strong><br>With a marketplace manifest: <code>/plugin marketplace add owner/repo</code>, then <code>/plugin install plugin-name@marketplace-name</code>. Otherwise clone the repo and copy the skill folder holding <code>SKILL.md</code> into <code>~/.claude/skills/</code>.</p>
+<p><strong>Do I need to restart Claude Code after adding a skill?</strong><br>Usually not. Claude Code watches the personal and project skill folders during a session. If the skill does not appear, run <code>/reload-skills</code>.</p>
+<p><strong>What is the difference between a plugin and a skill?</strong><br>A skill is a folder with <code>SKILL.md</code>. A plugin bundles skills (and commands, hooks, MCP servers) and installs from a marketplace; its skills are called as <code>/plugin-name:skill-name</code>.</p>
+<p><strong>Is installing a skill safe?</strong><br>A skill is instructions in Claude’s context; a plugin can also run commands. Read <code>SKILL.md</code> and its scripts first.</p>
+<h2>Check a draft first</h2>
+<p>Paste a paragraph into the free <a href="https://sovit79.github.io/human-craft/?utm_source=guide&amp;utm_medium=seo&amp;utm_campaign=c213_skill_install&amp;utm_content=checker_cta_v1">AI Slop Checker</a> first — it runs in your browser and checks text, not layouts. Related: <a href="https://sovit79.github.io/human-craft/guide-ai-writing.html?utm_source=guide&amp;utm_medium=internal&amp;utm_campaign=c213_skill_install&amp;utm_content=guide_writing_v1">how to tell if text was written by AI</a> and <a href="https://sovit79.github.io/human-craft/guide-ai-design-slop.html?utm_source=guide&amp;utm_medium=internal&amp;utm_campaign=c213_skill_install&amp;utm_content=guide_design_v1">the AI design slop patterns</a>. Install a skill when you want the fix loop — detect, repair, verify, grade — inside Claude Code.</p>
+<p class="cta"><a href="https://sovit79.github.io/human-craft/?utm_source=guide&amp;utm_medium=seo&amp;utm_campaign=c213_skill_install&amp;utm_content=checker_end_v1">Run the free browser check on your draft →</a></p>
+<hr>
+<p style="font-size:.9em;color:#555">The checker runs locally in your browser; nothing is uploaded.</p>
+</body>
+</html>
