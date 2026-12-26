@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Slop Checker: No Sign-Up, Runs in Your Browser — human-craft</title>
+<meta name="description" content="Paste text into a free AI slop checker that runs only in your browser. No sign-up, no upload, 50-character minimum, Korean, Japanese and English.">
+<link rel="canonical" href="https://sovit79.github.io/human-craft/guide-free-ai-slop-checker.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Free AI Slop Checker: No Sign-Up, Runs in Your Browser">
+<meta property="og:description" content="Paste text into a free AI slop checker that runs only in your browser. No sign-up, no upload, 50-character minimum, Korean, Japanese and English.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sovit79.github.io/human-craft/guide-free-ai-slop-checker.html">
+<meta property="og:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta property="og:image:alt" content="Free AI Slop Checker: No Sign-Up, Runs in Your Browser — human-craft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta name="twitter:title" content="Free AI Slop Checker: No Sign-Up, Runs in Your Browser">
+<meta name="twitter:description" content="Paste text into a free AI slop checker that runs only in your browser. No sign-up, no upload, 50-character minimum, Korean, Japanese and English.">
+<link rel="alternate" hreflang="en" href="https://sovit79.github.io/human-craft/guide-free-ai-slop-checker.html">
+<link rel="alternate" hreflang="ko" href="https://sovit79.github.io/human-craft/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{line-height:1.3}h2{margin-top:2rem}h3{margin-top:1.5rem}code{background:#f0f0f0;padding:.1em .3em;border-radius:4px}.cta a{font-weight:700}ul{padding-left:1.2rem}table{border-collapse:collapse;width:100%;font-size:.92em;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4em .5em;text-align:left;vertical-align:top}th{background:#f4f0e6}</style>
+</head>
+<body>
+<p><a href="https://sovit79.github.io/human-craft/">← human-craft checker</a></p>
+<h1>Free AI Slop Checker: Check AI-Sounding Sentences in Your Browser, No Sign-Up</h1>
+<p>If you are looking for a free AI slop checker that does not ask for an account and does not upload your draft, slop-check at human-craft is a different kind of tool. Paste at least 50 characters of Korean, Japanese or English text into the page and it returns a 0–100 slop score, highlights the sentences that triggered it, and names the pattern behind each mark. There is no sign-up, no upload, and the scan runs only in your browser — the page's own notice reads: "Scanning runs only in your browser; your text is never sent to a server. Results are a signal, not a verdict. Rule source: human-craft (MIT)."</p>
+<p>This guide explains what this checker does, how its score works, how its free limits compare with other free checkers (checked 2026-12-26), and who should use it. You can open the <a href="https://sovit79.github.io/human-craft/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=slop-check&amp;utm_content=article_free_checker_v1">free AI slop checker</a> while you read.</p>
+<h2>1. What a free AI slop checker can and cannot tell you</h2>
+<p>"AI slop" here means the surface habits a language model falls into: stock phrases, sentences of the same length, transition words at the start of every paragraph, an ending that repeats the introduction. A slop checker looks for those patterns and shows where they are.</p>
+<p>It is not an authorship detector. The slop-check page says its result is "a signal, not a verdict," and other rule-based checkers in this category say the same: SlopDetector opens with an explicit "Is this an AI detector? No," and Noren says it "never guesses whether AI wrote the text." That is the right way to read any score: a clean result does not prove a person wrote the passage, and a high score does not prove a model did. People use stock phrases too, and the same passages can be edited by hand.</p>
+<p>What the score is good for is triage. If a sentence is marked, open the reason, decide whether the phrase belongs, and fix it if it does not. The output is a list of edits you can act on, not a percentage of "AI-ness."</p>
+<h2>2. How the slop-check score works</h2>
+<p>The checker returns a score from 0 to 100 and places it in one of four bands, as shown in the English interface:</p>
+<table>
+<thead><tr><th>Band</th><th>Score range</th><th>What the page says to do</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td>0–3</td><td>Almost no AI-slop signals.</td></tr>
+<tr><td>Light edit</td><td>4–14</td><td>A few stock phrases are worth editing.</td></tr>
+<tr><td>Moderate</td><td>19–39</td><td>Clear patterns — rewriting sentences is usually faster.</td></tr>
+<tr><td>Heavy</td><td>40+</td><td>Dense AI tells. Rework the structure first.</td></tr>
+</tbody></table>
+<p>Below the score, every flagged sentence is highlighted with a severity level — Strong S1, Moderate S2 or Weak S3 — and the pattern that matched it. The page also surfaces a "Top 3 fixes" list, so you do not have to work through every mark at once.</p>
+<p>Alongside the score, the checker shows seven rhythm metrics: sentence count, average sentence length, sentence-length CV (how much sentence length varies), em-dash density, connective-initial sentences, paragraph count and sentences per paragraph, and words, eojeol or characters. Those numbers explain why a paragraph feels flat even when no single phrase is flagged.</p>
+<p>Three details matter before you paste:</p>
+<ul><li>Minimum length is 50 characters.</li><li>Input is Korean, Japanese or English. Text in another script returns a message that only those three languages are supported.</li><li>Three sample texts (Korean, English, Japanese) let you see how a score looks before you use your own draft.</li></ul>
+<p>The scan is rule-based and client-side: the rules are copied from human-craft's MIT-licensed writing scanner, and the page states there is no server involved.</p>
+<h2>3. No sign-up, no upload: what "runs in your browser" means</h2>
+<p>Most free checkers in this space meter you or send your text to a server. DropSlop's free tool gives three text checks and one site audit a day and its FAQ says the check "runs on DropSlop's own servers." TrueStandard gives one draft a day without an account and checks the first 2,000 characters, about 300 words. Sapling's free AI detector allows 10 checks a day at 5,000 characters (about 800 words) each.</p>
+<p>slop-check takes the other route. The page says "Free · 100% in-browser" and "No sign-up, no upload." Because the scan happens inside the page, there is no daily counter and no account wall, and your text is never sent to a server. That makes it usable for a paragraph from an email, a draft newsletter, or a company document you would rather not paste into a hosted service.</p>
+<p>Two honest notes about the page. First, it does not check a URL; you paste text. Second, there is an email field on the page, but it belongs to a separate, optional waitlist for a future "human-craft Pro" pack (rewrite rules for 7 languages plus prompts and skills, listed at a one-time $9 at launch). The page says the free checker and skill stay free and there is no checkout yet. The checker itself asks for nothing.</p>
+<h2>4. Free AI slop checkers compared: limits, sign-up and text handling</h2>
+<p>These figures are from each page checked on 2026-12-26. "Your browser" means the page states the analysis runs locally.</p>
+<table>
+<thead><tr><th>Tool</th><th>Free limit</th><th>Account?</th><th>Where text runs</th><th>Languages</th></tr></thead>
+<tbody>
+<tr><td>slop-check (human-craft)</td><td>No sign-up, no upload, 50-character minimum; no daily counter shown</td><td>None</td><td>Your browser</td><td>Korean, Japanese, English</td></tr>
+<tr><td>DropSlop AI Slop Checker</td><td>3 text checks + 1 site audit a day; up to 1,500 words; free account: 50,000 words/month</td><td>Not for the free tier</td><td>DropSlop servers</td><td>English</td></tr>
+<tr><td>TrueStandard</td><td>1 draft a day (3 a day with a free account); 2,000 characters (about 300 words); 23 patterns; Lab seat $49/month</td><td>Not for the free tier</td><td>Not stated on the page</td><td>Not stated on the page</td></tr>
+<tr><td>Sapling AI Detector</td><td>10 checks a day, 5,000 characters (about 800 words) each; Pro $12/month billed annually or $25 month to month, 250 checks a day, 100,000 characters each</td><td>None</td><td>Vendor service</td><td>English (Delta 1.1 model)</td></tr>
+<tr><td>SlopDetector</td><td>Free, no usage limits; five dimensions scored out of 20; 140+ words, 110+ phrases; bands 0–15 / 16–35 / 36–60 / 61–100</td><td>None</td><td>Your browser (a URL check is fetched by their server)</td><td>English</td></tr>
+<tr><td>IsThisAiWritten</td><td>No word limit; no pricing page</td><td>None</td><td>Your browser</td><td>English</td></tr>
+<tr><td>AI Text Checker (aitextpicked)</td><td>Unlimited; 200-character minimum; six weighted signals</td><td>None</td><td>Your browser</td><td>English, Korean, Japanese, German</td></tr>
+<tr><td>Sloppy Joe</td><td>Free; 109 patterns in 3 tiers; bands 0–3 / 4–14 / 19–39 / 40+</td><td>None</td><td>Client-side</td><td>Not stated on the page</td></tr>
+</tbody></table>
+<p>The pattern in the table is simple: English-only tools are plentiful and several are already free and local. The rarer combination is a free, no-upload checker that reads Korean and Japanese as well as English — aitextpicked does that with six weighted signals, and slop-check does it with sentence-level flags and the rule names shown.</p>
+<h2>5. How to check your AI-sounding text in three steps</h2>
+<p><strong>Step 1 — Paste text (or load a sample).</strong> Open the <a href="https://sovit79.github.io/human-craft/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=slop-check&amp;utm_content=article_free_checker_v1">free AI slop checker</a> and paste at least 50 characters of Korean, Japanese or English. No account, no upload.</p>
+<p><strong>Step 2 — Read the score and the flags.</strong> Look at the band first. Then read the highlighted sentences: each one names the pattern and a severity (Strong S1, Moderate S2, Weak S3). Check the rhythm metrics for uniform sentence length, em-dash density or sentences that open with a connective.</p>
+<p><strong>Step 3 — Fix the top three, then re-check.</strong> Rewrite the flagged sentences, paste the new version, and compare the score. The "Top 3 fixes" list keeps the first pass short. If you want the underlying tell in detail, see <a href="https://sovit79.github.io/human-craft/guide-ai-writing.html?utm_source=slop-check&amp;utm_medium=internal&amp;utm_campaign=guide_ai_writing&amp;utm_content=article_free_checker_v1">How to Tell If Text Was Written by AI</a> or <a href="https://sovit79.github.io/human-craft/guide-em-dash-ai.html?utm_source=slop-check&amp;utm_medium=internal&amp;utm_campaign=guide_em_dash_ai&amp;utm_content=article_free_checker_v1">Em Dash AI Tell</a>; the same rules are open source in the <a href="https://github.com/sovit79/human-craft">human-craft repository</a>.</p>
+<h2>6. What to fix first: rhythm, stock phrases, and the rules behind them</h2>
+<p>Two kinds of marks carry most of the score.</p>
+<p>The first is a stock phrase or formula: openers and conclusion lines, connective-initial sentences, and the phrases that appear in every model's default voice. The checker names the specific rule that matched, so you can decide whether it is a phrase you actually use.</p>
+<p>The second is rhythm. When every sentence is roughly the same length, or paragraphs open the same way, the text reads as generated even if every word is plain. The sentence-length CV, average sentence length and connective-initial counts in the metrics panel exist to make that visible. The em-dash density counter is a separate signal; if your draft leans on long dashes, the companion guide explains when a dash is a style choice and when it is a tell.</p>
+<p>If you want to remove these tells at scale instead of one draft at a time, the same rules ship as the human-craft skill for Claude Code: <code>claude plugin marketplace add sovit79/human-craft</code> and <code>claude plugin install human-craft@human-craft</code>, or a source zip (<code>v0.2.0</code>) from the <a href="https://github.com/sovit79/human-craft/releases">repository's releases</a>. The repo is MIT-licensed and lists 7 languages.</p>
+<h2>7. FAQ</h2>
+<h3>Is there a free AI slop checker with no sign-up?</h3>
+<p>Yes. slop-check at human-craft is free, requires no account and uploads nothing: paste at least 50 characters of Korean, Japanese or English and the scan runs in your browser. The page shows no daily counter.</p>
+<h3>Does the score tell me whether AI wrote the text?</h3>
+<p>No. The page says results are "a signal, not a verdict." The score reflects surface patterns — stock phrases, rhythm, punctuation — and does not identify an author. A clean draft can still have been written with AI, and a marked draft can be entirely human.</p>
+<h3>What does the 0–100 score mean?</h3>
+<p>The range is split into four bands: Clean (0–3), Light edit (4–14), Moderate (19–39) and Heavy (40+). Each flagged sentence also carries a severity: Strong S1, Moderate S2 or Weak S3.</p>
+<h3>Which languages and how much text can I check?</h3>
+<p>Korean, Japanese and English, with a minimum of 50 characters. Other scripts return a notice that only those three languages are supported. Three samples (Korean, English, Japanese) are included to test the page.</p>
+<h3>Is my text uploaded or stored?</h3>
+<p>No. The page states the scan runs only in your browser and your text is never sent to a server. The only email field on the page is for an optional waitlist for a future human-craft Pro pack; the page says there is no checkout yet.</p>
+<p><strong>Try it.</strong> <a href="https://sovit79.github.io/human-craft/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=slop-check&amp;utm_content=article_free_checker_v1"><strong>Open the free AI slop checker</strong></a> — paste at least 50 characters, read the flagged sentences, and fix the top three. No sign-up, no upload, Korean · Japanese · English.</p>
+<hr>
+<p style="font-size:.9em;color:#555">The checker runs locally in your browser; nothing is uploaded.</p>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a free AI slop checker with no sign-up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. slop-check at human-craft is free, requires no account and uploads nothing: paste at least 50 characters of Korean, Japanese or English and the scan runs in your browser. The page shows no daily counter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the score tell me whether AI wrote the text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page says results are a signal, not a verdict. The score reflects surface patterns — stock phrases, rhythm, punctuation — and does not identify an author. A clean draft can still have been written with AI, and a marked draft can be entirely human."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the 0–100 score mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The range is split into four bands: Clean (0–3), Light edit (4–14), Moderate (19–39) and Heavy (40+). Each flagged sentence also carries a severity: Strong S1, Moderate S2 or Weak S3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages and how much text can I check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Korean, Japanese and English, with a minimum of 50 characters. Other scripts return a notice that only those three languages are supported. Three samples (Korean, English, Japanese) are included to test the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded or stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page states the scan runs only in your browser and your text is never sent to a server. The only email field on the page is for an optional waitlist for a future human-craft Pro pack; the page says there is no checkout yet."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
