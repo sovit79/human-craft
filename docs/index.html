@@ -862,6 +862,23 @@ function scanText(raw) {
     $('count').textContent = fmt(t('countTpl'), { n: n });
   }
 
+  var EN_META = {
+    title: 'AI Slop Checker — Free AI writing checker for EN, KO and JA',
+    desc: 'Paste any text and see the AI tells hiding in it. Free checker for English, Korean and Japanese — pattern scores plus open-source rewrite rules to make it sound human again.'
+  };
+  function setMetaEn() {
+    if (!EN_META) return;
+    try {
+      document.title = EN_META.title;
+      var sel = 'meta[property="og:title"], meta[name="twitter:title"]';
+      var els = document.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) els[i].setAttribute('content', EN_META.title);
+      var ds = document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]');
+      for (var j = 0; j < ds.length; j++) ds[j].setAttribute('content', EN_META.desc);
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', EN_META.desc);
+    } catch (e) {}
+  }
   function applyLang(lang) {
     if (!I18N[lang]) lang = 'ko';
     uiLang = lang;
@@ -1099,9 +1116,16 @@ function scanText(raw) {
         runScan();
       });
     }
-    var qlang = null;
-    try { qlang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-    applyLang(qlang === 'en' ? 'en' : 'ko');
+    var qlang = null, qref = null;
+    try { qlang = new URLSearchParams(location.search).get('lang'); qref = new URLSearchParams(location.search).get('ref'); } catch (e) {}
+    // G2: launch refs (tinylaunch/fazier) or non-Korean browser language land in EN
+    var langInit = 'ko';
+    if (qlang === 'en') langInit = 'en';
+    else if (qlang === 'ko') langInit = 'ko';
+    else if (qref && /^(tinylaunch|fazier)$/i.test(String(qref).trim())) langInit = 'en';
+    else { try { var nl = String(navigator.language || '').toLowerCase(); if (nl && nl.indexOf('ko') !== 0) langInit = 'en'; } catch (e) {} }
+    applyLang(langInit);
+    if (langInit === 'en') { try { setMetaEn(); } catch (e) {} }
   });
 })();
 </script>
@@ -1111,8 +1135,11 @@ function scanText(raw) {
   var API = API_BASE + '/waitlist';
   var SOURCE = 'landing_waitlist';
   function channel() {
-    try { var s = (new URLSearchParams(location.search).get('utm_source') || 'direct').toLowerCase().replace(/[^a-z0-9_:-]/g, '_').slice(0, 64); return s || 'direct'; }
-    catch (e) { return 'direct'; }
+    try {
+      var q = new URLSearchParams(location.search);
+      var s = (q.get('utm_source') || q.get('ref') || 'direct').toLowerCase().replace(/[^a-z0-9_:-]/g, '_').slice(0, 64);
+      return s || 'direct';
+    } catch (e) { return 'direct'; }
   }
   function beacon(e) {
     try { fetch(API_BASE + '/waitlist/beacon?e=' + e + '&s=' + encodeURIComponent(channel()), { method: 'GET', keepalive: true }).catch(function () {}); }
