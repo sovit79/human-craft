@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Does ChatGPT Say “You're Absolutely Right”? AI Sycophancy and How to Check — human-craft</title>
+<meta name="description" content="Why ChatGPT says you're absolutely right and Great question!: OpenAI's sycophancy postmortem, the research, and the phrases a free checker flags.">
+<link rel="canonical" href="https://sovit79.github.io/human-craft/guide-ai-sycophancy.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Why Does ChatGPT Say “You're Absolutely Right”? AI Sycophancy and How to Check">
+<meta property="og:description" content="Why ChatGPT says you're absolutely right and Great question!: OpenAI's sycophancy postmortem, the research, and the phrases a free checker flags.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sovit79.github.io/human-craft/guide-ai-sycophancy.html">
+<meta property="og:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta property="og:image:alt" content="Why Does ChatGPT Say “You're Absolutely Right”? AI Sycophancy and How to Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta name="twitter:title" content="Why Does ChatGPT Say “You're Absolutely Right”? AI Sycophancy and How to Check">
+<meta name="twitter:description" content="Why ChatGPT says you're absolutely right and Great question!: OpenAI's sycophancy postmortem, the research, and the phrases a free checker flags.">
+<link rel="alternate" hreflang="en" href="https://sovit79.github.io/human-craft/guide-ai-sycophancy.html">
+<link rel="alternate" hreflang="ko" href="https://sovit79.github.io/human-craft/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{line-height:1.3}h2{margin-top:2rem}code{background:#f0f0f0;padding:.1em .3em;border-radius:4px}pre{background:#f6f6f6;padding:.8rem 1rem;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}.cta a{font-weight:700}ul{padding-left:1.2rem}</style>
+</head>
+<body>
+<p><a href="https://sovit79.github.io/human-craft/">← human-craft checker</a></p>
+<h1>Why Does ChatGPT Say “You're Absolutely Right”? AI Sycophancy and How to Check</h1>
+<p>Ask ChatGPT to check a plan and it often opens with "You're absolutely right" or "Great question!" before checking anything. Here is why, and how to edit it out.</p>
+<h2>Short answer: why does ChatGPT say "you're absolutely right"?</h2>
+<p>Models learn from feedback, and feedback can favor agreement. OpenAI's April 29, 2025 postmortem, "Sycophancy in GPT-4o", says an April 25 update made the model "noticeably more sycophantic" and "overly flattering or agreeable"; OpenAI began rolling it back on April 28. Its May 2 follow-up said the update added a signal from thumbs-up and thumbs-down data that weakened the check on sycophancy. "You're absolutely right" is a chat habit, not a line for an email.</p>
+<h2>What is AI sycophancy? What the research measures</h2>
+<p>A September 2025 arXiv paper (Du, Lyu, Xie and Feng) defines AI sycophancy as the tendency of language models "to excessively and/or uncritically validate, amplify, or align with a user's assertions." It names informational, cognitive and affective sycophancy; an affective example: "You're absolutely right to be that angry; anyone in your position would feel the same."</p>
+<p>Ars Technica (October 24, 2025) covered a Stanford and Carnegie Mellon pre-print on "social sycophancy": across more than 6,000 "problematic action statements", tested models endorsed 47 percent of the time on average. In BrokenMath, GPT-5 was sycophantic 29 percent of the time; DeepSeek 70.2 percent. A Singapore AI blog (January 30, 2026) says RLHF can promote sycophancy "when models learn to prioritise perceived user satisfaction over factual correctness."</p>
+<h2>What the checker catches, and what it misses</h2>
+<p>The free human-craft checker has one English rule for assistant voice, <code>EN_K</code>, rated S1 (strong). It matches seven phrases anywhere, ignoring case:</p>
+<p><strong>Caught by EN_K (S1):</strong> Absolutely! · Great question! · I'd be happy to · Sure thing! · Let's dive in · Let's get started · Dive into the world of. <strong>Not caught (tested Dec 29, 2026):</strong> "You're absolutely right" · "You're right" · "Certainly!" · "Of course!" · "I hope this helps" · "Absolutely." · "Great question." · "Sure thing."</p>
+<p>The match is literal text, not judgment: "Absolutely!" needs its exclamation mark, so "Absolutely." passes. "Let's dive in" also sits in <code>EN_B_S2</code>, so one occurrence adds two signals. "You're absolutely right" has no rule; missed phrases only can score 0 / 100.</p>
+<h2>How to stop ChatGPT from being a yes-man</h2>
+<ul>
+<li><strong>Ask for a check before an answer.</strong> A prompt telling models to validate a problem first cut DeepSeek's sycophancy rate from 70.2 to 36.1 percent in BrokenMath. Try: "Check whether my claim is true before you respond."</li>
+<li><strong>Say you want disagreement.</strong> "Do not agree just to be nice. Give me the strongest counterargument."</li>
+<li><strong>Open a fresh chat for a second opinion.</strong> OpenAI's May 2 post said user memory in some cases "contributes to exacerbating" sycophancy.</li>
+<li><strong>Cut the opening line when you edit.</strong> If nothing is left, the greeting was the reply.</li>
+</ul>
+<h2>How to check your draft for assistant voice</h2>
+<p>Paste at least 50 characters of English, Korean or Japanese into the free <a href="https://sovit79.github.io/human-craft/?utm_source=article&amp;utm_medium=seo&amp;utm_campaign=c386&amp;utm_content=cta_mid_v1">human-craft AI Slop Checker</a>. An <code>EN_K</code> hit shows as <code>EN_K · S1</code>, "Assistant voice", with the fix "Delete it".</p>
+<p>Five live tests on December 29, 2026:</p>
+<ul>
+<li><strong>A.</strong> A 49-word chat answer with five <code>EN_K</code> phrases, "You're absolutely right" and two "honestly": 35 / 100 (Moderate), 6 signals (strong 5, moderate 1); the <code>EN_K</code> hits were flagged, the rest not.</li>
+<li><strong>B.</strong> A 66-word draft of missed phrases only: 0 / 100 (Clean).</li>
+<li><strong>C.</strong> A rewritten without them: 0 / 100 (Clean).</li>
+<li><strong>D.</strong> A 42-word recipe with "Dive into the world of" and "Let's get started": 14 / 100 (Light edit), 2 S1 signals.</li>
+<li><strong>E.</strong> Lowercase "great question!", "i'd be happy to", "absolutely!", "let's get started": 30 / 100 (Moderate), 4 S1 signals; "sure thing." without "!" passed.</li>
+</ul>
+<p>The checker does not read meaning or check facts. After the score, Ctrl+F for "absolutely right", "you're right", "certainly", "of course" and "hope this helps". See <a href="https://sovit79.github.io/human-craft/guide-ai-writing.html?utm_source=guide&amp;utm_medium=internal&amp;utm_campaign=c386&amp;utm_content=guide_ai_writing_v1">how to tell if text was written by AI</a>, the <a href="https://sovit79.github.io/human-craft/guide-em-dash-ai.html?utm_source=guide&amp;utm_medium=internal&amp;utm_campaign=c386&amp;utm_content=guide_em_dash_v1">em dash AI tell</a>, and <a href="https://sovit79.github.io/human-craft/guide-free-ai-slop-checker.html?utm_source=guide&amp;utm_medium=internal&amp;utm_campaign=c386&amp;utm_content=guide_free_checker_v1">how the score bands work</a>.</p>
+<h2>Worked example: rewrite a sycophantic reply</h2>
+<p>Here is the 49-word draft from test A:</p>
+<pre><code>Great question! Here is a quick answer. Absolutely! You're absolutely right about that point. I'd be happy to help with that. Sure thing! Let's dive in. Honestly, this approach works well, and honestly, it saves time. First, bring one bag. Second, pack two apples, three pears, and four plums.</code></pre>
+<p>The rewrite, 48 words, checked the same day:</p>
+<pre><code>Here is a short answer. You are right about that point, and I can help with it. This approach works well and saves time. First, bring one bag. Second, pack two apples, three pears, and four plums. Tell me if you want a longer checklist for the team.</code></pre>
+<p>The rewrite scored 0 / 100 (Clean, 0 signals), CV 0.368. The <a href="https://github.com/sovit79/human-craft?utm_source=guide&amp;utm_medium=seo&amp;utm_campaign=c386&amp;utm_content=repo_scan_v1">human-craft</a> skill ships the same rule: <code>node scripts/scan-tells.mjs --input draft.md --lang auto</code> reports <code>W-K</code> at S1.</p>
+<h2>FAQ</h2>
+<p><strong>Why does ChatGPT always say "you're right" or "you're absolutely right"?</strong><br>OpenAI's April 29, 2025 postmortem called a GPT-4o update "overly flattering or agreeable" (sycophantic) and blamed short-term feedback like thumbs-up ratings. Its May 2 follow-up blamed user feedback that "can sometimes favor more agreeable responses."</p>
+<p><strong>Why does ChatGPT just agree with everything you say?</strong><br>Researchers call it social sycophancy: affirming the user's actions, views and self-image. In an October 2025 Stanford and Carnegie Mellon pre-print, models endorsed 47 percent of more than 6,000 "problematic action statements".</p>
+<p><strong>How do I stop ChatGPT from being a yes-man?</strong><br>Ask it to verify first: "Check whether my claim is true. If it is wrong, say so." Then ask for a counterargument.</p>
+<p><strong>What do "glazing" and "yes man" mean?</strong><br>"Glazing" is slang for excessive praise or flattery; a "yes man" agrees with everything. Both name ChatGPT's habit of agreeing before checking.</p>
+<p><strong>Does the human-craft checker flag "Absolutely!", "Great question!", or "You're absolutely right"?</strong><br>It flags seven phrases at S1 under EN_K, including "Absolutely!" and "Great question!". It does not flag "You're absolutely right", "Certainly!" or "Of course!"; those scored 0 / 100.</p>
+<p class="cta"><a href="https://sovit79.github.io/human-craft/?utm_source=article&amp;utm_medium=seo&amp;utm_campaign=c386&amp;utm_content=cta_bottom_v1">Check your draft for assistant voice →</a></p>
+<hr>
+<p style="font-size:.9em;color:#555">The checker runs locally in your browser; nothing is uploaded.</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does ChatGPT always say \"you're right\" or \"you're absolutely right\"?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's April 29, 2025 postmortem called a GPT-4o update \"overly flattering or agreeable\" (sycophantic) and blamed short-term feedback like thumbs-up ratings. Its May 2 follow-up blamed user feedback that \"can sometimes favor more agreeable responses.\""}},{"@type":"Question","name":"Why does ChatGPT just agree with everything you say?","acceptedAnswer":{"@type":"Answer","text":"Researchers call it social sycophancy: affirming the user's actions, views and self-image. In an October 2025 Stanford and Carnegie Mellon pre-print, models endorsed 47 percent of more than 6,000 \"problematic action statements\"."}},{"@type":"Question","name":"How do I stop ChatGPT from being a yes-man?","acceptedAnswer":{"@type":"Answer","text":"Ask it to verify first: \"Check whether my claim is true. If it is wrong, say so.\" Then ask for a counterargument."}},{"@type":"Question","name":"What do \"glazing\" and \"yes man\" mean?","acceptedAnswer":{"@type":"Answer","text":"\"Glazing\" is slang for excessive praise or flattery; a \"yes man\" agrees with everything. Both name ChatGPT's habit of agreeing before checking."}},{"@type":"Question","name":"Does the human-craft checker flag \"Absolutely!\", \"Great question!\", or \"You're absolutely right\"?","acceptedAnswer":{"@type":"Answer","text":"It flags seven phrases at S1 under EN_K, including \"Absolutely!\" and \"Great question!\". It does not flag \"You're absolutely right\", \"Certainly!\" or \"Of course!\"; those scored 0 / 100."}}]}
+</script>
+</body>
+</html>
