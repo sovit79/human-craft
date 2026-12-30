@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Detector vs Humanizer vs Slop Checker: Three Different Tools — human-craft</title>
+<meta name="description" content="An AI detector guesses who wrote your text, a humanizer rewrites it to evade filters, and a slop checker shows you the AI-sounding sentences to fix. How to pick.">
+<link rel="canonical" href="https://sovit79.github.io/human-craft/guide-ai-detector-vs-humanizer-vs-slop-checker.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="AI Detector vs Humanizer vs Slop Checker: Three Different Tools">
+<meta property="og:description" content="An AI detector guesses who wrote your text, a humanizer rewrites it to evade filters, and a slop checker shows you the AI-sounding sentences to fix. How to pick.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sovit79.github.io/human-craft/guide-ai-detector-vs-humanizer-vs-slop-checker.html">
+<meta property="og:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta property="og:image:alt" content="AI Detector vs Humanizer vs Slop Checker — human-craft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sovit79.github.io/human-craft/og-slop-check.png">
+<meta name="twitter:title" content="AI Detector vs Humanizer vs Slop Checker: Three Different Tools">
+<meta name="twitter:description" content="An AI detector guesses who wrote your text, a humanizer rewrites it to evade filters, and a slop checker shows you the AI-sounding sentences to fix. How to pick.">
+<link rel="alternate" hreflang="en" href="https://sovit79.github.io/human-craft/guide-ai-detector-vs-humanizer-vs-slop-checker.html">
+<link rel="alternate" hreflang="ko" href="https://sovit79.github.io/human-craft/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{line-height:1.3}h2{margin-top:2rem}h3{margin-top:1.5rem}code{background:#f0f0f0;padding:.1em .3em;border-radius:4px}.cta a{font-weight:700}ul{padding-left:1.2rem}table{border-collapse:collapse;width:100%;font-size:.92em;margin:1rem 0}th,td{border:1px solid #ddd;padding:.4em .5em;text-align:left;vertical-align:top}th{background:#f4f0e6}</style>
+</head>
+<body>
+<p><a href="https://sovit79.github.io/human-craft/">← human-craft checker</a></p>
+<h1>AI Detector vs Humanizer vs Slop Checker: Three Different Tools</h1>
+<p>Search "AI writing tool" and three kinds of product come back wearing similar names: an <strong>AI detector</strong> that guesses whether a machine wrote your text, a <strong>humanizer</strong> that rewrites your text so detectors miss it, and a <strong>slop checker</strong> that flags the sentences that sound like a machine and tells you why. They solve three different problems, and picking the wrong one wastes money — or worse, keeps the text just as flat as it was.</p>
+<p>This page separates the three, using the tools as they describe themselves today (checked 2026-12-30), and shows which one actually helps you edit. human-craft's own checker is the reference point: it is a slop checker, and this guide explains why that category is not the same as the other two.</p>
+<h2>1. The three problems, in one table</h2>
+<table>
+<thead><tr><th>Tool type</th><th>Question it answers</th><th>What you get</th><th>Typical example</th></tr></thead>
+<tbody>
+<tr><td>AI detector</td><td>"Was this written by AI?"</td><td>A probability or verdict per text</td><td>Sapling AI Detector, ZeroGPT</td></tr>
+<tr><td>Humanizer</td><td>"How do I make this pass a detector?"</td><td>Rewritten text</td><td>HumanizeAI, BypassGPT, Slop Monkey</td></tr>
+<tr><td>Slop checker</td><td>"Which sentences sound like AI, and why?"</td><td>Flagged sentences with the pattern that triggered each mark</td><td>human-craft slop-check, Anti-Slop</td></tr>
+</tbody></table>
+<h2>2. AI detectors: a verdict you cannot act on</h2>
+<p>An AI detector returns a score about authorship — "87% likely AI." Even when the number moves, you still have the same draft in front of you. Nothing in the output tells you which sentence is the problem, and a high score on human text (they happen, especially with formulaic professional writing) leaves you accused by a number you cannot debug.</p>
+<p>Detectors do have one legitimate use: platforms that screen submissions. But that is a gatekeeper's tool, not an editor's. If your goal is "make this read better," a detector's output has no next step.</p>
+<h2>3. Humanizers: a rewrite you did not write</h2>
+<p>A humanizer takes your text and rewrites it to reduce detector scores — synonyms swapped, sentence lengths shuffled, cadence blurred. HumanizeAI, for example, bundles a Slop Checker with a Humanizer and a Detector; Slop Monkey rewrites selected text in place inside your editor.</p>
+<p>Two problems follow. First, the rewrite is no longer your sentences: names, numbers and quotes can drift unless a human re-checks every line. Second, the goal is evasion, not quality — flat, stock phrasing often survives a humanizer untouched because it scores fine on a detector. You have paid to move a number, not to fix a paragraph.</p>
+<h2>4. Slop checkers: the sentences, named</h2>
+<p>A slop checker works at the sentence level. human-craft's checker, for instance, returns a 0–100 score, highlights each flagged sentence with a severity (Strong / Moderate / Weak), names the pattern behind it, and lists a "Top 3 fixes" — alongside rhythm metrics like sentence-length variation and em-dash density that explain why a paragraph feels flat. Anti-Slop, a Chrome extension, takes the same approach with a human-readability score plus the evidence behind it.</p>
+<p>That output is directly editable: you open the flagged sentence, judge whether the stock phrase belongs, and fix it. A clean result is read as "a signal, not a verdict," and the tool never claims to know who wrote the text.</p>
+<table>
+<thead><tr><th>Axis</th><th>Detector</th><th>Humanizer</th><th>Slop checker</th></tr></thead>
+<tbody>
+<tr><td>Unit of output</td><td>Whole text</td><td>Whole text, rewritten</td><td>Flagged sentences</td></tr>
+<tr><td>Reason given?</td><td>No</td><td>No (only a new draft)</td><td>Yes — pattern per sentence</td></tr>
+<tr><td>Your words preserved?</td><td>Yes (untouched)</td><td>No — replaced</td><td>Yes (untouched)</td></tr>
+<tr><td>Next action</td><td>None</td><td>Trust the rewrite</td><td>Edit the flagged lines</td></tr>
+<tr><td>Honest limit</td><td>False positives</td><td>Meaning drift, evasion goal</td><td>Says nothing about authorship</td></tr>
+</tbody></table>
+<h2>5. Which one should you open?</h2>
+<ul>
+<li><strong>You are screening other people's submissions</strong> and need a first-pass filter: a detector, but treat its verdict as a flag to read, not a rejection.</li>
+<li><strong>You want a re-paraphrase</strong> and will re-proof every line yourself: a humanizer works, with your eyes open about drift.</li>
+<li><strong>You wrote the draft and want it to sound less like a template:</strong> a slop checker. It is the only one of the three whose output is a to-do list for your own sentences.</li>
+</ul>
+<p class="cta">Try it on a paragraph: <a href="https://sovit79.github.io/human-craft/?utm_source=slop-check&amp;utm_medium=organic&amp;utm_campaign=slop-check&amp;utm_content=article_detector_vs_humanizer_v1">open the free slop checker</a> — no sign-up, nothing uploaded, Korean, Japanese and English.</p>
+<h2>6. Honest limits of this page</h2>
+<p>human-craft sells the third category, so read its framing with that in mind. The comparison above is based on how each tool describes itself, not on a benchmark. Detectors and humanizers improve too; the point is that their outputs answer different questions. If your actual problem is "will this pass a screening filter," a slop checker will not answer it — and should not pretend to.</p>
+<p><a href="https://sovit79.github.io/human-craft/">← human-craft checker</a></p>
+</body>
+</html>
